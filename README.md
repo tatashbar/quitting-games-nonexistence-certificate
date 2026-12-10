@@ -2,7 +2,7 @@
 
 Tohid Atashbar. Version v1.1, 10 December 2026. Not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25037246 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25037247 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25037246 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25059771 . Version 1.0: https://doi.org/10.5281/zenodo.25037247 .
 
 Changes from version 1.0. Version 1.1 adds the credit to the earlier notes named in the summary below: in
 Section 2 of the paper, in the sentence that follows the proof of Corollary 5, and in the reference list. No
