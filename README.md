@@ -1,8 +1,12 @@
 # A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games
 
-Tohid Atashbar. Version v1.0, 10 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 10 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25037246 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25037247 .
+
+Changes from version 1.0. Version 1.1 adds the credit to the earlier notes named in the summary below: in
+Section 2 of the paper, in the sentence that follows the proof of Corollary 5, and in the reference list. No
+statement, proof, number or program was changed.
 
 ## What this is
 
@@ -24,7 +28,10 @@ radius 1/40, 57/1000, 139/2000 and 9/100, in the supremum norm on all 24 payoff 
 1/4 of Solan's family, and on every member of that family with parameter in (0,1). A second test, built on a
 tournament among the players in which every player is beaten by somebody, gives for every number n >= 3 of
 players a set of tables without exact equilibrium, including a ball of radius 1/50 in all n 2^n payoff
-entries. Separately, the paper proves a recursion, linear in the period, for the exact regret of a given
+entries. Earlier notes in the public repository elazarg/UniformEquilibrium (folder math/exports, 17 and 18
+November 2026) state the absence of exact equilibrium for four-player tables and for open sets of such tables;
+those tables are outside the classes of this paper, and the proofs of the notes were not verified here.
+Separately, the paper proves a recursion, linear in the period, for the exact regret of a given
 periodic profile against arbitrary unilateral deviations.
 
 Limits. The conditions are sufficient only: a table that fails them is not classified. The results concern
