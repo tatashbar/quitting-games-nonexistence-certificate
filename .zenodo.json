@@ -1,0 +1,25 @@
+{
+  "title": "A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-10",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>In an undiscounted quitting game each player chooses at every date whether to continue or to quit, and the game ends as soon as somebody quits. We give a sufficient condition, made of finitely many inequalities on the payoff table, under which a three-player quitting game with a cyclic payoff structure has no exact Nash equilibrium in independent strategies whenever some player prefers quitting alone to perpetual continuation; when no player does, never quitting is an equilibrium. The proof has three parts: a security bound caps the probabilities with which players quit together, a comparison of total rewards then excludes dates at which all three randomize, and the remaining supports cannot follow one another indefinitely. No stationarity or periodicity is assumed.</p><p>We verify the condition in exact rational arithmetic on the closed balls of radius 1/40, 57/1000, 139/2000 and 9/100, in the supremum norm on all 24 payoff entries, centred at the member 1/4 of a family of games of Solan (2001), and on every member of that family with parameter in (0,1). A second condition, built on a tournament among the players in which every player is beaten by somebody, gives for every number n &ge; 3 of players a set of tables without exact equilibrium, including a ball of radius 1/50 in all n&middot;2<sup>n</sup> payoff entries. Separately, we prove a recursion, linear in the period, for the exact regret of a given periodic profile against arbitrary unilateral deviations.</p><p><strong>Status.</strong> Version v1.0, 10 December 2026. Not yet peer reviewed. All statements are proved in the text: the two theorems, the corollaries, the remarks and the proposition on periodic regret. The finite arithmetic inside the corollaries (constants, values of a cubic polynomial at twelve vertices, margins) is in exact rational numbers and can be checked by hand; the paper states the constants, the margins and the smallest vertex ratios, and the saved outputs of the programs list all vertex values. No statement rests on floating-point computation.</p><p><strong>Limits.</strong> The conditions are sufficient only: we do not classify a table that fails them. The results concern exact equilibria in independent strategies, without correlation and without public signals. The radii are not sharp. We claim nothing about a positive lower bound on regret: the three-player benchmark has approximate equilibria of every precision (Solan 1999, 2001), and for the classes with four or more players we make no statement about approximate equilibria. The tournament condition needs that every player is beaten by somebody, and for three players it does not cover the benchmark. The regret recursion evaluates a profile that is given; it does not search for one.</p><p><strong>Programs.</strong> The programs (Python 3.10 or newer, standard library only) and their saved outputs are at https://github.com/tatashbar/quitting-games-nonexistence-certificate, in the folder code/, whose README gives the command of each program and the statement it supports; the saved outputs are in code/outputs/. The paper and its LaTeX source are in the folder paper/.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable 5.2 (Anthropic) and Astra 6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "quitting games",
+    "stochastic games",
+    "absorbing games",
+    "Nash equilibrium",
+    "nonexistence of equilibrium",
+    "exact rational arithmetic"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "v1.0"
+}

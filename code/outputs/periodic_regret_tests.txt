@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "named_phase_max_regrets": {
+    "A=1_surviving_Never": [
+      "1",
+      "1"
+    ],
+    "all_Never_honest": [
+      "2"
+    ],
+    "A=0_and_late_phase": [
+      "1/1000",
+      "1",
+      "0"
+    ],
+    "interior_opponent_survival": [
+      "1000/1001"
+    ],
+    "Gamma0_exact_period_3": [
+      "0",
+      "0",
+      "0"
+    ],
+    "Gamma_eta_join_gain": [
+      "1/20",
+      "1/20",
+      "1/20"
+    ]
+  },
+  "random_cases_and_rotations": 96,
+  "cross_checked_evaluator": true
+}

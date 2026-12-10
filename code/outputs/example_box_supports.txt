@@ -1,0 +1,2 @@
+{"certainty_statuses_rejected": 19, "full_current_Q_vertex_count": 12, "full_p": "3/10", "pair_leader_p": "3/17", "pair_survivors": {"3": [3, 7], "5": [5, 7], "6": [6, 7]}, "positive_vertex_counts_and_minima": [[1, 1, "7/10"], [2, 1, "7/10"], [3, 3, "21/170"], [4, 1, "7/10"], [5, 3, "21/170"], [6, 3, "21/170"], [7, 7, "9/1000"]], "security_floor": "-3/5", "solo_survivors_among_solos": {"1": [1], "2": [2], "4": [4]}, "terminal_score_floor": "1/10"}
+Gamma0 rejected as box input exactly at [(3, 0), (5, 2), (6, 1)]

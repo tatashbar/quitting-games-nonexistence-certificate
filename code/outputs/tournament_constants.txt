@@ -1,0 +1,1 @@
+PASS n>=3 sharp enough rational constants: other quit >2/5, certainty gain >= Q/10, ratio >=25/22, hazard clock >=3/25.

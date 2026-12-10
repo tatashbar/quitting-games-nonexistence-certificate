@@ -1,0 +1,2 @@
+PASS exact literal atom coefficients; no-certain sign inputs; Gamma0 phase values [[Fraction(1, 1), Fraction(2, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(1, 1), Fraction(2, 1)], [Fraction(2, 1), Fraction(1, 1), Fraction(1, 1)]]
+Opponent survival per period is 1/4 under every unilateral deviation.

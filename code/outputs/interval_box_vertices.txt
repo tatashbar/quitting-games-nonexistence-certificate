@@ -1,0 +1,19 @@
+{
+  "accepted": true,
+  "security_floor": "-3/5",
+  "full_hazard_cap": "3/10",
+  "pair_leader_cap": "3/17",
+  "sum_certificate": "1/10",
+  "scores": {
+    "full": {
+      "corner_count": 8,
+      "conditional_total_min": "83/730",
+      "nonzero_corner_margin_min": "9/1000"
+    },
+    "pair": {
+      "corner_count": 4,
+      "conditional_total_min": "41/85",
+      "nonzero_corner_margin_min": "21/170"
+    }
+  }
+}

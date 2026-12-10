@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prm}{\mathrm{Pr}}
+\newcommand{\cC}{\mathcal{C}}
+
+\title{A Finite Certificate for Exact-Equilibrium Nonexistence\\ in Cyclic Quitting Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 10 December 2026}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+In an undiscounted quitting game each player chooses at every date whether to continue or to quit, and the game ends as soon as somebody quits. We give a sufficient condition, made of finitely many inequalities on the payoff table, under which a three-player quitting game with a cyclic payoff structure has no exact Nash equilibrium in independent strategies whenever some player prefers quitting alone to perpetual continuation; when no player does, never quitting is an equilibrium. The proof has three parts: a security bound caps the probabilities with which players quit together, a comparison of total rewards then excludes dates at which all three randomize, and the remaining supports cannot follow one another indefinitely. No stationarity or periodicity is assumed. The condition holds on the closed ball of radius $9/100$, in the supremum norm on all $24$ payoff entries, centred at the member $\varepsilon=1/4$ of a family of Solan, and on every member of that family with $\varepsilon\in(0,1)$. A second condition, built on an orientation of the pairs of players, gives a full-dimensional set of tables without exact equilibrium for every number $n\ge3$ of players. Separately, we prove an exact recursion, with a number of arithmetic operations that is linear in the period, for the regret of a given periodic profile against arbitrary unilateral deviations. The conditions are sufficient only, the radii are not sharp, and nothing is claimed about approximate equilibria.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quitting games; stochastic games; absorbing games; Nash equilibrium; nonexistence of equilibrium; exact rational arithmetic.
+
+\noindent\textbf{JEL codes:} C73, C72, C62, C63.
+
+\section{Introduction}\label{sec:intro}
+
+A quitting game is the simplest stochastic game in which the existence of equilibrium is delicate. At every date each of finitely many players chooses to continue or to quit. The first date at which the set of quitters is nonempty ends the game, with a reward vector that depends on that set; if nobody ever quits, the players receive a fixed vector. There is no discounting. Since the only history at which anybody acts is ``everybody has continued so far'', a strategy is a probability law of the first date at which the player intends to quit, and an equilibrium is a profile of such laws, chosen independently.
+
+\hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) showed that a three-player quitting game need not have an exact Nash equilibrium: in a one-parameter family $G_\varepsilon$ of games with a cyclic payoff structure, there is none when $\varepsilon>0$ is sufficiently small, although approximate equilibria exist. The size of $\varepsilon$ is not explicit in that result, and the result is about a line in the space of games. This paper asks for a test that can be run on a given payoff table, or on a given set of tables, and that proves the absence of exact equilibrium for all strategies, with no restriction to stationary or periodic play.
+
+\paragraph{The test.} Theorem~\ref{thm:main} states four groups of inequalities on a set of three-player tables in which, cyclically, each player gains when the player before it quits alone and loses when the player after it quits alone. The inequalities are on signs, on a security level, on caps for the odds of quitting, and on a cubic polynomial at twelve points. If they hold, a game in the set has an exact Nash equilibrium in independent strategies if and only if no player prefers quitting alone to perpetual continuation, that is, if and only if every player's reward when nobody ever quits is at least its reward from quitting alone. In that case never quitting is an equilibrium. In the other case, which is the one of interest, there is none. The inequalities are finite, but the proof is not a finite search: it is an argument about arbitrary infinite sequences of quit probabilities, written out in full in Section~\ref{sec:main}.
+
+\paragraph{Instances.} We verify the inequalities in exact rational arithmetic in four cases (Section~\ref{sec:inst}). The benchmark is the member $\varepsilon=1/4$ of Solan's family. Corollary~\ref{cor:box} is the version of the test for boxes given by intervals; it covers the closed balls of radius $1/40$ and $57/1000$ centred at the benchmark, in the supremum norm on the $24$ payoff entries. Corollaries~\ref{cor:ball139} and~\ref{cor:ball009} use that Theorem~\ref{thm:main} is stated for arbitrary sets of tables and reach the radii $139/2000$ and $9/100$. All $24$ entries, including the rewards for quitting alone and for never quitting, vary freely in these balls. Corollary~\ref{rem:solan} applies the test to single tables: every member of Solan's family with $\varepsilon\in(0,1)$, and more generally with one bonus in $(0,1)$ for each player, equal or not, has no exact equilibrium.
+
+\paragraph{More than three players.} Section~\ref{sec:tour} gives a second sufficient condition for $n\ge3$ players (Theorem~\ref{thm:tour}). The cyclic order is replaced by a tournament, an orientation of every pair of players, in which every player is beaten by somebody. The proof does not use total rewards; it shows that a negative continuation value would grow without bound as quitting risk accumulates, while every date with two or more randomizing players creates a negative value. For every $n$ we give intervals that satisfy the condition, and a ball of radius $1/50$ in all $n2^n$ payoff entries without exact equilibrium (Corollary~\ref{cor:tourbox}).
+
+\paragraph{Regret of a periodic profile.} Section~\ref{sec:regret} is independent of the rest. For a profile whose quit probabilities repeat with a given period, Proposition~\ref{prop:regret} gives the exact gain from the best unilateral deviation, among all deviations and not only periodic ones, by a recursion whose number of arithmetic operations is linear in the period.
+
+\paragraph{What is not claimed.} The conditions are sufficient: a table that fails them is not classified. The results concern exact equilibria in independent strategies, without correlation and without public signals. The radii are what our inequalities reach and are not the boundary of the region without equilibrium. Nothing here gives a positive lower bound on regret: the benchmark has $\delta$-equilibria for every $\delta>0$ (\hyperlink{cite.solan1999}{Solan}, \hyperlink{cite.solan1999}{1999}, \hyperlink{cite.solan2001}{2001}). Section~\ref{sec:limits} collects these limits.
+
+\section{Related literature}\label{sec:lit}
+
+\hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) gave a three-player game whose equilibrium play is cyclic: it has no stationary $\varepsilon$-equilibrium for small $\varepsilon$, and it has an equilibrium in which the players take turns, each quitting with probability $1/2$ at its turn. \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}) proved that every three-player absorbing game has an undiscounted equilibrium payoff, so that three-player quitting games have $\varepsilon$-equilibria for every $\varepsilon>0$. \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) introduced the family $G_\varepsilon$, which adds a bonus $\varepsilon$ to a player who quits together with the next player in the cyclic order; $G_0$ is the game of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}). His Theorem~2.1 implies that $G_\varepsilon$ has no exact equilibrium for $\varepsilon>0$ sufficiently small, and his Theorem~2.2 states that, for $\varepsilon>0$ sufficiently small, the minimal period of a periodic $\delta$-equilibrium of $G_\varepsilon$ tends to infinity as $\delta\to0$. Two devices of our proof of Theorem~\ref{thm:main} are his: the strategy that quits with probability $1/2$ at every date as a security strategy (his footnote~5), and the control of the sum of the players' payoffs through the probability that players quit together (his Lemma~3.6). For periodic profiles an explicit range is available: the public Lean development of \hyperlink{cite.gershuni2026}{Gershuni} (\hyperlink{cite.gershuni2026}{2026}) contains a theorem stating that, for $0<\varepsilon\le2$, no periodic profile of $G_\varepsilon$, of any period, in which somebody quits with positive probability in each period satisfies the one-date equilibrium conditions at every phase. What we add for this family is an explicit range for arbitrary profiles, periodic or not, every $\varepsilon\in(0,1)$, and explicit balls in all $24$ payoff coordinates centred at $G_{1/4}$. We are not aware of an earlier statement of an explicit neighbourhood of games without exact equilibrium.
+
+For general quitting games, \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) proved the existence of approximate equilibria under conditions on the payoffs: after normalization, each player weakly prefers quitting alone to quitting with others. Their paper also contains, in its Section~3, the proof that a four-player example has an equilibrium of period two; \hyperlink{cite.sv2003}{Solan and Vieille} (\hyperlink{cite.sv2003}{2003}) show that this example has no stationary equilibrium. \hyperlink{cite.simon2007}{Simon} (\hyperlink{cite.simon2007}{2007}) proved that a class of quitting games that he calls escape games have approximate equilibria (his Theorem~4). \hyperlink{cite.simon2012}{Simon} (\hyperlink{cite.simon2012}{2012}) developed a topological approach in which the existence of approximate equilibria, for the games he considers, is conditional on an open question of topological dynamics. \hyperlink{cite.ss2020}{Solan and Solan} (\hyperlink{cite.ss2020}{2020}) proved that every quitting game has approximate equilibria when the players observe public sunspots; we use no public signal. \hyperlink{cite.akrs2024}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2024}{2024}) relate $\varepsilon$-equilibria for small $\varepsilon$ to absorption paths, under exclusions that they state. Their Section~4.1 treats Solan's family under the name $\Gamma_\eta$, so that our benchmark is their $\Gamma_{1/4}$, and builds periodic approximate equilibria by uniform subdivision; their Example~5.8 has an absorption path whose index set is not well ordered. \hyperlink{cite.akrs2026}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2026}{2026}) characterize a set of subgame-perfect payoffs on paths along which one player at a time quits at a positive rate, and describe the existence of approximate equilibria with four or more players as open. In all of these works the object is the approximate equilibrium. Our subject is the exact one, and our arguments work with the actual continuation values of the discrete game.
+
+Two public repositories are close to parts of this paper. \hyperlink{cite.cowgill2026planar}{Cowgill} (\hyperlink{cite.cowgill2026planar}{2026b}) treats quitting games whose singleton reward vectors span at most a plane, which includes all three-player games, and gives a degree test for stationary solutions with any number of players; these are existence statements and give no nonexistence. For periodic profiles, the software of \hyperlink{cite.uniform2026}{{UNIFORM Lab}} (\hyperlink{cite.uniform2026}{2026}) computes exact rational regrets against deterministic deviations of the same period by enumeration, and \hyperlink{cite.cowgill2026simon}{Cowgill} (\hyperlink{cite.cowgill2026simon}{2026a}) certifies an exact periodic equilibrium of a four-player game of Simon against arbitrary deviations. Section~\ref{sec:regret} therefore claims only a recursion whose number of arithmetic operations is linear in the period, together with a proof that it covers arbitrary deviations.
+
+Two companion papers, in preparation, are related to this one. The first studies periodic approximate equilibria on a subfamily of the tournament class of Section~\ref{sec:tour}. The second studies one four-player table.
+
+\section{Model and notation}\label{sec:model}
+
+\subsection{Quitting games}
+
+Let $J$ be a set of $n\ge2$ players. At each date $t=1,2,\dots$ every player chooses Continue or Quit. If the set $S$ of players who quit at date $t$ is nonempty, the game ends and player $i$ receives $r_i(S)$. If nobody ever quits, player $i$ receives $d_i$. The $n(2^n-1)$ rewards and the $n$ numbers $d_i$ are the \emph{raw payoff entries}; there are $n2^n$ of them, $24$ for three players. The distance between two games with the same players is the largest absolute difference of raw entries.
+
+\paragraph{Strategies.} A strategy of player $i$ is a probability law of its first intended quit date $\tau_i\in\{1,2,\dots\}\cup\{\infty\}$; the value $\infty$ means that the player never quits. This is without loss of generality, because the only history at which a player acts at date $t$ is that everybody continued before $t$. The players randomize independently: a profile is a product of such laws. The game ends at $\tau=\min_j\tau_j$ with quitting set $\{j:\tau_j=\tau\}$ if $\tau<\infty$. A profile is an (exact Nash) \emph{equilibrium} if no player can raise its expected payoff by changing its own law. There is no correlation device and no public signal.
+
+\paragraph{Reached dates and values.} Fix a profile. Date $t$ is \emph{reached} if $\Prm(\tau_j\ge t\text{ for all }j)>0$. At a reached date $t$, $p_i^t=\Prm(\tau_i=t\mid\tau_i\ge t)$ is player $i$'s quit probability, the law of $\tau_i$ given $\tau_i\ge t$ is its \emph{conditional law}, and $Y_i^t$ is its expected payoff given that date $t$ is reached. By independence, given that $t$ is reached the dates $\tau_j$ are independent with the conditional laws. For a set $S$ of opponents of $i$, let
+\[
+\Prm^t_{-i}(S)=\prod_{k\in S}p_k^t\prod_{k\notin S,\ k\ne i}(1-p_k^t)
+\]
+be the probability that exactly the opponents in $S$ quit at date $t$. The payoff to $i$ from quitting at $t$, and the payoff from continuing at $t$ and then following its conditional law, are
+\begin{equation}\label{eq:QN}
+Q_i^t=\sum_{S\subseteq J\setminus\{i\}}\Prm^t_{-i}(S)\,r_i(S\cup\{i\}),\qquad
+N_i^t=\sum_{\emptyset\ne S\subseteq J\setminus\{i\}}\Prm^t_{-i}(S)\,r_i(S)+\Prm^t_{-i}(\emptyset)\,Y_i^{t+1},
+\end{equation}
+where the last term is read as zero when $\Prm^t_{-i}(\emptyset)=0$, and where $N_i^t$ is defined when $p_i^t<1$. By definition $Y_i^t=p_i^tQ_i^t+(1-p_i^t)N_i^t$. A \emph{plan from date $t$} is a law on $\{t,t+1,\dots\}\cup\{\infty\}$; its payoff is computed against the opponents' conditional laws at $t$. We write $\bar r$ for the largest absolute value of a payoff entry, so that $|Y_i^t|\le\bar r$.
+
+\paragraph{Normalization.} Subtracting $r_i(\{i\})$ from all entries of player $i$, including $d_i$, changes no incentive. In the \emph{normalized} game $r_i(\{i\})=0$: quitting alone pays zero. A game is then a normalized table of rewards together with a vector $d$, and $d_i<0$ means that player $i$ prefers quitting alone to perpetual continuation. A normalized entry is the difference of two raw entries of the same player, so if two games are at distance at most $\rho$, their normalized entries differ by at most $2\rho$.
+
+\subsection{Two lemmas for any number of players}
+
+\begin{lemma}[Optimality at reached dates]\label{lem:splice}
+Let a profile be an equilibrium and let date $t$ be reached. Then for every player $i$:
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item $Y_i^t$ is at least the payoff of every plan of player $i$ from date $t$; in particular $Y_i^t\ge Q_i^t$;
+\item if $p_i^t>0$ then $Y_i^t=Q_i^t$;
+\item if $p_i^t<1$ then $Y_i^t=N_i^t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $A$ be the event that $\tau_j\ge t$ for all $j$, and let $\pi$ be a plan of player $i$ from date $t$. Let player $i$ keep its law on the dates before $t$ and distribute the mass $\Prm(\tau_i\ge t)>0$ according to $\pi$. Outside $A$, either $\tau_i<t$, and nothing has changed, or some opponent quits before $t$ while $i$ does not, and the payoff depends on the opponents' dates only. So the payoff outside $A$ and the probability of $A$ are unchanged. Given $A$, the opponents' dates are independent with their conditional laws, so the payoff given $A$ changes from $Y_i^t$ to the payoff of $\pi$. Player $i$'s expected payoff therefore changes by $\Prm(A)$ times the difference, which cannot be positive in an equilibrium. This proves (i); quitting at $t$ is a plan, hence $Y_i^t\ge Q_i^t$. If $p_i^t<1$, the conditional law given $\tau_i>t$ is a plan with payoff $N_i^t$, so $Y_i^t\ge N_i^t$. Since $Y_i^t=p_i^tQ_i^t+(1-p_i^t)N_i^t$ is an average of two numbers that do not exceed it, each of the two with a positive weight equals $Y_i^t$. This gives (ii) and (iii).
+\end{proof}
+
+Lemma~\ref{lem:splice} is what allows us to argue date by date with a Nash equilibrium, without subgame perfection: it applies at reached dates, and we shall prove that all dates are reached.
+
+\begin{lemma}[Absorption]\label{lem:absorb}
+If $d_i\ge0$ for all $i$ in the normalized game, the profile in which nobody ever quits is an equilibrium. If $d_i<0$ for some $i$, then in every equilibrium somebody quits with probability one, also conditionally on every reached date.
+\end{lemma}
+
+\begin{proof}
+If nobody else ever quits, a plan of player $i$ pays a mixture of $0$ (when it quits) and $d_i$ (when it never does), at most $d_i$ if $d_i\ge0$. For the second part, suppose $d_i<0$ and that nobody ever quits with probability $\pi_0>0$. Then $\Prm(\tau_j=\infty)>0$ for every $j$. Let player $i$ move its mass at $\infty$ to a date $T$, and let $\mu$ be the earliest quit date of its opponents. On the event $\{\tau_i=\infty\}$ the payoff changes from $d_i$ to $0$ if $\mu=\infty$, does not change if $\mu<T$, and changes by at most $2\bar r$ if $T\le\mu<\infty$. The gain is at least $\pi_0(-d_i)-2\bar r\,\Prm(T\le\mu<\infty)$, which is positive for large $T$. So $\pi_0=0$, and the probability that nobody ever quits given a reached date is zero as well.
+\end{proof}
+
+\paragraph{Odds.} When $p_k^t<1$ we write $\omega_k^t=p_k^t/(1-p_k^t)$ for the \emph{odds} of player $k$, and $\omega^S=\prod_{k\in S}\omega_k$ for a set $S$. If all opponents of $i$ have $p_k^t<1$, then $\Prm_{-i}^t(S)=\omega^S\,\Prm_{-i}^t(\emptyset)$. Let the profile be an equilibrium, let $t$ be reached and let $p_k^t<1$ for all $k$. If $0<p_i^t<1$, Lemma~\ref{lem:splice} gives $Q_i^t=N_i^t$; dividing \eqref{eq:QN} by $\Prm^t_{-i}(\emptyset)$ and using $r_i(\{i\})=0$,
+\begin{equation}\label{eq:odds}
+Y_i^{t+1}=\sum_{\emptyset\ne S\subseteq J\setminus\{i\}}\omega^S\,\bigl[r_i(S\cup\{i\})-r_i(S)\bigr]\qquad(0<p_i^t<1).
+\end{equation}
+If $p_i^t=0$, then $Y_i^t=N_i^t$ and $\Prm^t_{-i}(\emptyset)=\prod_{k\in J}(1-p_k^t)$, so with $D^t=\prod_{k\in J}(1+\omega_k^t)$,
+\begin{equation}\label{eq:inactive}
+Y_i^{t+1}=D^tY_i^t-\beta_i^t,\qquad \beta_i^t=\sum_{\emptyset\ne S\subseteq J\setminus\{i\}}\omega^S\,r_i(S)\qquad(p_i^t=0).
+\end{equation}
+A player with $p_i^t>0$ is \emph{active} at date $t$. A date is \emph{idle} if nobody is active; then \eqref{eq:inactive} reads $Y_i^{t+1}=Y_i^t$ for all $i$, and $Y_i^t\ge Q_i^t=0$.
+
+\subsection{Three players with a cyclic structure}
+
+In Sections~\ref{sec:main} and~\ref{sec:inst} the players are $0,1,2$ and indices are taken modulo three. A normalized three-player table is written as in Table~\ref{tab:three}. In the pair $\{i,i+1\}$ we call $i$ the \emph{leader} and $i+1$ the \emph{follower}; every pair of players has this form for exactly one $i$.
+
+\begin{table}[ht]
+\centering
+\caption{The normalized rewards of three players. The last row is the payoff when nobody ever quits.}\label{tab:three}
+\begin{tabular}{lccc}
+\toprule
+Quitting set & player $i$ & player $i+1$ & player $i-1$\\
+\midrule
+$\{i\}$ & $0$ & $L_i$ & $-m_i$\\
+$\{i,i+1\}$ & $u_i$ & $-v_i$ & $w_i$\\
+$\{0,1,2\}$ & $-t_i$ & $-t_{i+1}$ & $-t_{i-1}$\\
+nobody, ever & $d_i$ & $d_{i+1}$ & $d_{i-1}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read from the side of player $i$: it receives $-m_{i+1}$ if only $i+1$ quits, $L_{i-1}$ if only $i-1$ quits, $u_i$ in the pair $\{i,i+1\}$, $-v_{i-1}$ in the pair $\{i-1,i\}$, $w_{i+1}$ when the other two quit, and $-t_i$ when all quit. With $p_{i\pm1}$ for $p^t_{i\pm1}$, the two payoffs in \eqref{eq:QN} are
+\begin{align}
+Q_i^t&=u_i\,p_{i+1}(1-p_{i-1})-v_{i-1}\,p_{i-1}(1-p_{i+1})-t_i\,p_{i+1}p_{i-1},\label{eq:Q3}\\
+N_i^t&=-m_{i+1}\,p_{i+1}(1-p_{i-1})+L_{i-1}\,p_{i-1}(1-p_{i+1})+w_{i+1}\,p_{i+1}p_{i-1}+(1-p_{i+1})(1-p_{i-1})Y_i^{t+1}.\notag
+\end{align}
+Three combinations of the entries of player $i$ appear throughout:
+\[
+a_i=u_i+m_{i+1},\qquad b_i=v_{i-1}+L_{i-1},\qquad c_i=w_{i+1}+t_i .
+\]
+They are the gain from joining the next player, the loss from joining the previous player, and the loss from joining both. In raw entries $a_i=r_i(\{i,i+1\})-r_i(\{i+1\})$, $b_i=r_i(\{i-1\})-r_i(\{i-1,i\})$ and $c_i=r_i(\{i+1,i-1\})-r_i(\{0,1,2\})$: the reward for quitting alone cancels. With them, \eqref{eq:odds} becomes
+\begin{equation}\label{eq:odds3}
+Y_i^{t+1}=a_i\,\omega_{i+1}-b_i\,\omega_{i-1}-c_i\,\omega_{i+1}\omega_{i-1}\qquad(0<p_i^t<1).
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\caption{Symbols used in more than one place.}\label{tab:notation}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning\\
+\midrule
+$r_i(S)$, $d_i$ & reward of $i$ when exactly $S$ quits; payoff when nobody ever quits\\
+$L,m,u,v,w,t$ & normalized rewards (Table~\ref{tab:three}; Section~\ref{sec:tour} for $n$ players)\\
+$a_i,b_i,c_i$ & $u_i+m_{i+1}$, $v_{i-1}+L_{i-1}$, $w_{i+1}+t_i$ (three players)\\
+$p_i^t$, $\omega_i^t$ & quit probability and odds $p_i^t/(1-p_i^t)$ of player $i$ at date $t$\\
+$Y_i^t$, $Q_i^t$, $N_i^t$ & value at date $t$; payoff from quitting at $t$; payoff from continuing at $t$\\
+$q$, $B$ & quit probability of the security strategy; security level $-B$ (Theorem~\ref{thm:main})\\
+$G,\sigma,E$ & lower bounds for $b_i$, $b_i-a_i$, $c_i$ (Theorem~\ref{thm:main})\\
+$z$; $x,y$ & cap for odds; caps for probabilities, $x=z/(1+z)$, $y=B/(B+G)$\\
+$K,P,R$ & lower bounds for the total reward of one, two, three quitters\\
+$\xi$; $\Phi$ & margin for total rewards; the polynomial \eqref{eq:Phi}\\
+$\rho$; $\theta$ & radius of a ball of games in raw entries; half-width of a box of normalized entries\\
+$C,\chi,\kappa,\eta$ & constants of the tournament condition (Section~\ref{sec:tour})\\
+$h^t$, $D^t$ & probability that somebody quits at $t$; $D^t=\prod_k(1+\omega_k^t)=1/(1-h^t)$\\
+$\ell$; $\lambda_s,\mu_s$; $\Lambda,\Theta$ & period; one-date and one-lap quantities of Section~\ref{sec:regret}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The main theorem}\label{sec:main}
+
+For numbers $K,P,R,\xi$ and $p=(p_0,p_1,p_2)\in[0,1]^3$ let
+\begin{equation}\label{eq:Phi}
+\Phi(p)=\sum_{\emptyset\ne S\subseteq\{0,1,2\}}\Prm_p(S)\,\bigl[\gamma_{|S|}-\xi\bigr],\qquad(\gamma_1,\gamma_2,\gamma_3)=(K,P,R),
+\end{equation}
+where $\Prm_p(S)=\prod_{k\in S}p_k\prod_{k\notin S}(1-p_k)$ is the probability that the quitting set is $S$ when the players quit independently with probabilities $p$. $\Phi$ is a polynomial of degree at most three, affine in each variable separately and symmetric in the three variables.
+
+\begin{theorem}\label{thm:main}
+Let $\cC$ be a set of normalized three-player tables. Suppose that there are numbers $q\in(0,1)$, $B>0$, $G>0$, $\sigma>0$, $E\ge0$, $z>0$, $K$, $P$, $R$ and $\xi>0$ such that the following hold for every table in $\cC$ and every $i\in\{0,1,2\}$.
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=3.2em,itemsep=2pt,topsep=3pt]
+\item \emph{Signs.} $L_i,m_i,u_i,v_i>0$, $c_i>0$, and $\max_ju_j<\min_j\min(v_j,t_j)$.
+\item \emph{Security.} $q\,u_i-(1-q)\,m_{i+1}\ge-B$, $\ -q\,v_{i-1}+(1-q)\,L_{i-1}\ge-B$, $\ -q\,t_i+(1-q)\,w_{i+1}\ge-B$.
+\item \emph{Odds.} $b_i\ge G$, $\ b_i-a_i\ge\sigma$, $\ c_i\ge E$, and $Gz\ge B$, $\ \sigma z+Ez^2\ge B$.
+\item \emph{Totals.} $L_i-m_i\ge K$, $\ u_i-v_i+w_i\ge P$, $\ -(t_0+t_1+t_2)\ge R$, and, with $x=z/(1+z)$ and $y=B/(B+G)$, $\Phi\ge0$ at the eight vertices of $[0,x]^3$ and at the four vertices of $[0,y]\times[0,1]\times\{0\}$.
+\end{enumerate}
+Then, for every table in $\cC$ and every vector $d\in\R^3$, the game has an exact Nash equilibrium in independent strategies if and only if $d_i\ge0$ for all $i$.
+\end{theorem}
+
+Some comments before the proof. The three expressions in (H2) are the payoffs to player $i$ from quitting with probability $q$ when only the next player, only the previous player, or both opponents quit. The hypotheses are finitely many inequalities, and for a finite set $\cC$, or for a set on which the entries range over intervals, they can be checked in exact rational arithmetic; $B$ and $\xi$ need not be rational for the theorem to hold. The vertex $(0,1,0)$ gives $K\ge\xi>0$, which is not assumed separately. The theorem does not say anything about a table for which no such numbers exist.
+
+\begin{proof}
+If $d_i\ge0$ for all $i$, never quitting is an equilibrium by Lemma~\ref{lem:absorb}. Suppose from now on that $d_i<0$ for some $i$, and suppose, to reach a contradiction, that a profile is an equilibrium of a game with table in $\cC$. The vector $d$ is used only through Lemma~\ref{lem:absorb}.
+
+\emph{Step 1: nobody quits for certain, and every date is reached.} Let $t$ be reached and suppose $p_i^t=1$. The game ends at $t$. Consider player $i+1$. If $i-1$ continues, quitting gives it $-v_i$ (follower in $\{i,i+1\}$) and continuing gives $L_i$; if $i-1$ quits, quitting gives $-t_{i+1}$ and continuing gives $w_{i-1}$ (it is outside the pair $\{i-1,i\}$). By (H1), $L_i>0>-v_i$ and $w_{i-1}+t_{i+1}=c_{i+1}>0$, so continuing is strictly better in both cases. Hence $p_{i+1}^t=0$: otherwise $Y_{i+1}^t=Q_{i+1}^t$ by Lemma~\ref{lem:splice}(ii), while a plan that continues at $t$ pays strictly more, against Lemma~\ref{lem:splice}(i). Player $i-1$ then compares $u_{i-1}$ (leader in $\{i-1,i\}$) with $-m_i$ (only $i$ quits): quitting is strictly better, so $p_{i-1}^t=1$, since otherwise $Y_{i-1}^t=N_{i-1}^t<Q_{i-1}^t$ by Lemma~\ref{lem:splice}(iii), against (i). But then player $i$ compares $-v_{i-1}$ from quitting with $L_{i-1}>0$ from continuing: a plan that continues at $t$ pays strictly more than $Q_i^t=Y_i^t$, against Lemma~\ref{lem:splice}(i). Hence $p_j^t<1$ for all $j$ at every reached date, the next date is reached with positive probability, and by induction every date is reached.
+
+\emph{Step 2: absorption.} By Lemma~\ref{lem:absorb}, given any date $t$, somebody quits at $t$ or later with probability one.
+
+\emph{Step 3: the security level.} We show $Y_i^t\ge-B$ for all $i$ and $t$. By Lemma~\ref{lem:splice}(i) it suffices to find a plan from $t$ with payoff at least $-B$. Let player $i$ quit with probability $q$ at every date from $t$ on, independently. Fix the first quit dates of the two opponents and let $\mu$ be the smaller one. If $\mu=\infty$, player $i$ quits alone and receives $0$. If $\mu<\infty$, then either player $i$ quits alone before $\mu$ and receives $0$, or date $\mu$ arrives and player $i$ quits there with probability $q$; its expected payoff at that date is one of the three expressions in (H2), according to which opponents quit at $\mu$, hence at least $-B$. The payoff is therefore a mixture of $0$ and of numbers that are at least $-B$, and the same holds after averaging over the opponents' dates.
+
+\emph{Step 4: caps on the odds.} A date is a \emph{full date} if all three players are active, a \emph{pair date} if exactly two are, and a \emph{singleton date} if exactly one is. At a full date let $j$ have the largest odds, $\omega=\omega_j$, and let $i=j+1$, so that $j$ is the player before $i$ and $0<\omega_{i+1}\le\omega$. By \eqref{eq:odds3}, $Y_i^{t+1}=a_i\omega_{i+1}-b_i\omega-c_i\omega_{i+1}\omega$. This is affine in $\omega_{i+1}\in[0,\omega]$, so it is at most its larger value at the two ends, $-b_i\omega$ or $-(b_i-a_i)\omega-c_i\omega^2$, and by (H3)
+\[
+Y_i^{t+1}\le-\min\bigl\{G\omega,\ \sigma\omega+E\omega^2\bigr\}.
+\]
+Both functions in the minimum are strictly increasing in $\omega>0$ and are at least $B$ at $\omega=z$. If $\omega>z$ we get $Y_i^{t+1}<-B$, against Step~3. So at a full date all odds are at most $z$ and all quit probabilities are at most $x=z/(1+z)$. At a pair date with active players $i$ and $i+1$, apply \eqref{eq:odds3} to the follower $i+1$: the player after it, $i-1$, has odds zero, and the player before it is $i$. Thus $Y_{i+1}^{t+1}=-b_{i+1}\omega_i\ge-B$ with $b_{i+1}\ge G$, so $\omega_i\le B/G$ and $p_i^t\le y=B/(B+G)$. Nothing is claimed about the follower's own probability.
+
+\emph{Step 5: the sum of the values is at least $\xi$.} The total reward is $L_i-m_i$ when only $i$ quits, $u_i-v_i+w_i$ when exactly $i$ and $i+1$ quit, and $-(t_0+t_1+t_2)$ when all quit. By (H4) these are at least $K$, $P$ and $R$. Since $\Phi$ is affine in each variable, it attains its minimum over a box at a vertex, so by (H4) $\Phi\ge0$ on $[0,x]^3$ and on $[0,y]\times[0,1]\times\{0\}$, and by symmetry on the images of the second box under permutations of the coordinates. By Steps~1 and~4, the vector $p^s$ of quit probabilities at any date $s$ lies in one of these sets: in $[0,x]^3$ at a full date; in a permuted copy of $[0,y]\times[0,1]\times\{0\}$ at a pair date, with the leader in the first place; and in such a copy, of the form $(0,p,0)$ up to order, at a singleton or idle date. Hence, for every date $s$,
+\[
+\sum_{\emptyset\ne S}\Prm_{p^s}(S)\sum_ir_i(S)\ \ge\ \sum_{\emptyset\ne S}\Prm_{p^s}(S)\,\gamma_{|S|}\ \ge\ \xi\sum_{\emptyset\ne S}\Prm_{p^s}(S).
+\]
+In words: the expected total reward collected at date $s$ is at least $\xi$ times the probability that the game ends at $s$. Fix a date $t$. Given that $t$ is reached, the game ends at exactly one date $s\ge t$ with probability one (Step~2), and given that it ends at $s$ the quitting set has the law $\Prm_{p^s}$ conditioned on being nonempty. Summing over $s\ge t$ with the probabilities of reaching $s$ gives
+\begin{equation}\label{eq:sumxi}
+\sum_iY_i^t\ \ge\ \xi\ >\ 0\qquad\text{for every date }t.
+\end{equation}
+
+\emph{Step 6: there is no full date.} At a full date every player is active, so $Y_i^t=Q_i^t$ by Lemma~\ref{lem:splice}(ii). In \eqref{eq:Q3} collect the terms with $p_{i-1}$:
+\[
+Q_i^t=u_i\,p_{i+1}(1-p_{i-1})-p_{i-1}\bigl[v_{i-1}(1-p_{i+1})+t_i\,p_{i+1}\bigr]\le u_i\,p_{i+1}-\min(v_{i-1},t_i)\,p_{i-1}.
+\]
+Summing over $i$ and collecting the coefficient of each $p_j$,
+\[
+\sum_iY_i^t\le\sum_jp_j\bigl[u_{j-1}-\min(v_j,t_{j+1})\bigr]<0
+\]
+by the last part of (H1). This contradicts \eqref{eq:sumxi}.
+
+\emph{Step 7: the remaining supports.} By Steps~1 and~6 every date is idle, a singleton date or a pair date. Recall that at an idle date all values are nonnegative and are the same as at the next date.
+
+\emph{(a) There is no pair date.} Let $t$ be a pair date with active players $i$ (leader) and $i+1$ (follower), so $p_{i-1}^t=0$. By Lemma~\ref{lem:splice}(ii) and \eqref{eq:Q3}, and then by \eqref{eq:odds3},
+\[
+Y_i^t=u_ip_{i+1}^t>0,\quad Y_{i+1}^t=-v_ip_i^t<0,\qquad
+Y_i^{t+1}=a_i\omega_{i+1}^t>0,\quad Y_{i+1}^{t+1}=-b_{i+1}\omega_i^t<0 .
+\]
+We go through the possible forms of date $t+1$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+\item Idle: impossible, since all values are nonnegative at an idle date and $Y_{i+1}^{t+1}<0$.
+\item Only $i$ active, or only $i+1$ active: impossible, since the only active player has value $Q=0$, while $Y_i^{t+1}>0$ and $Y_{i+1}^{t+1}<0$.
+\item Only $i-1$ active, with probability $p'$: player $i+1$ could quit and lead the pair $\{i+1,i-1\}$, so $Y_{i+1}^{t+1}\ge Q_{i+1}^{t+1}=u_{i+1}p'>0$; impossible.
+\item The pair $\{i-1,i\}$: there $i$ is the follower and its value is negative; impossible since $Y_i^{t+1}>0$.
+\item The pair $\{i+1,i-1\}$: there $i+1$ is the leader and its value is positive; impossible since $Y_{i+1}^{t+1}<0$.
+\item A full date: impossible by Step~6.
+\end{itemize}
+So date $t+1$ is again a pair date with the same pair, and the two expressions for the follower's value give $-v_ip_i^{t+1}=-(v_i+L_i)\,\omega_i^t$, that is,
+\[
+p_i^{t+1}=\Bigl(1+\frac{L_i}{v_i}\Bigr)\frac{p_i^t}{1-p_i^t}\ \ge\ \Bigl(1+\frac{L_i}{v_i}\Bigr)p_i^t .
+\]
+By induction all later dates are pair dates with the same pair, and the leader's quit probability grows at least geometrically with the fixed ratio $1+L_i/v_i>1$. This contradicts $p_i^{t+k}<1$. Hence no date is a pair date.
+
+\emph{(b) Singletons cannot change.} Every date is now idle or a singleton date. Not all dates are idle, by Step~2. Let $t$ be a singleton date with active player $i$. Then $Y_i^t=Q_i^t=0$, and $Y_i^{t+1}=0$ by Lemma~\ref{lem:splice}(iii), since nobody else quits at $t$. Suppose that there is a later singleton date, let $s$ be the first one and $j$ its active player, with probability $p'$. The dates between $t$ and $s$ are idle, so $Y^s=Y^{t+1}$. If $j=i+1$, player $i$ could quit at $s$ and lead the pair $\{i,i+1\}$: $Y_i^s\ge u_ip'>0$, against $Y_i^s=Y_i^{t+1}=0$. If $j=i-1$, then $Y_{i-1}^{t+1}=Y_{i-1}^s=0$, so at date $t$, where $i-1$ is not active, Lemma~\ref{lem:splice}(iii) gives $Y_{i-1}^t=-m_ip_i^t+(1-p_i^t)\cdot0<0$; but $Y_{i-1}^t\ge Q_{i-1}^t=u_{i-1}p_i^t>0$. So $j=i$.
+
+\emph{(c) Conclusion.} One player $i$ is the only one who ever quits. By Step~2 it quits with probability one, and then player $i-1$ receives $-m_i<0$, which is its value at every date. But at every date $Y_{i-1}^t\ge Q_{i-1}^t=u_{i-1}p_i^t\ge0$. This contradiction completes the proof. The argument covers profiles whose supports change infinitely often and profiles with infinitely many idle dates, because (a) and (b) are statements about consecutive non-idle dates and idle dates do not change values.
+\end{proof}
+
+\section{Instances of the main theorem}\label{sec:inst}
+
+\subsection{The benchmark}
+
+The \emph{benchmark} $\Gamma^*$ is the three-player game with raw entries
+\[
+\begin{gathered}
+r_i(\{i\})=1,\qquad r_{i+1}(\{i\})=3,\qquad r_{i-1}(\{i\})=0;\\
+r_i(\{i,i+1\})=\tfrac54,\qquad r_{i+1}(\{i,i+1\})=0,\qquad r_{i-1}(\{i,i+1\})=1;
+\end{gathered}
+\]
+all rewards zero when the three players quit together, and payoff zero when nobody ever quits. It is the game $G_{1/4}$ of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) and $\Gamma_{1/4}$ of \hyperlink{cite.akrs2024}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2024}{2024}). Its normalized entries are
+\[
+L_i=2,\quad m_i=v_i=t_i=1,\quad u_i=\tfrac14,\quad w_i=0,\quad d_i=-1 .
+\]
+For $\rho\ge0$, the closed ball of radius $\rho$ centred at $\Gamma^*$ is the set of three-player games all of whose $24$ raw entries are within $\rho$ of those of $\Gamma^*$. No relation among the entries is imposed.
+
+\subsection{Boxes of normalized entries}
+
+\begin{corollary}[Interval boxes]\label{cor:box}
+Let intervals $[L_-,L_+]$, $[m_-,m_+]$, $[u_-,u_+]$, $[v_-,v_+]$, $[w_-,w_+]$, $[t_-,t_+]$ be given, and let $\cC$ be the set of normalized tables with $L_i\in[L_-,L_+]$, \dots, $t_i\in[t_-,t_+]$ for every $i$. Suppose $L_-,m_-,u_-,v_->0$, $w_-+t_->0$, $u_+<\min(v_-,t_-)$ and
+\[
+G=L_-+v_-,\qquad\sigma=G-u_+-m_+>0 .
+\]
+Let $B>0$ satisfy $B\ge\max\{(m_+-u_-)/2,\ (v_+-L_-)/2,\ (t_+-w_-)/2\}$, and put $x=B/(B+\sigma)$, $y=B/(B+G)$, $K=L_--m_+$, $P=u_--v_++w_-$ and $R=-3t_+$. If for some $\xi>0$ the polynomial $\Phi$ is nonnegative at the vertices of $[0,x]^3$ and of $[0,y]\times[0,1]\times\{0\}$, then every game with table in $\cC$ has an exact Nash equilibrium in independent strategies if and only if $d_i\ge0$ for all $i$. In particular:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item this holds for the \emph{example box} $L\in[\frac{19}{10},\frac{21}{10}]$, $m,v,t\in[\frac{9}{10},\frac{11}{10}]$, $u\in[\frac15,\frac{3}{10}]$, $w\in[-\frac1{10},\frac1{10}]$, and no game in the closed ball of radius $1/40$ centred at $\Gamma^*$ has an exact Nash equilibrium in independent strategies;
+\item it holds for the \emph{balanced box} in which each of $L,m,u,v,w,t$ is within $\theta=57/500$ of its value in $\Gamma^*$, and no game in the closed ball of radius $57/1000$ centred at $\Gamma^*$ has an exact Nash equilibrium in independent strategies.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We verify the hypotheses of Theorem~\ref{thm:main} with $q=1/2$, $E=0$ and $z=B/\sigma$. (H1) holds at the ends of the intervals, with $c_i\ge w_-+t_->0$. (H2): for $q=1/2$ the three expressions are at least $(u_--m_+)/2$, $(L_--v_+)/2$ and $(w_--t_+)/2$, hence at least $-B$. (H3): $b_i\ge L_-+v_-=G$, $b_i-a_i\ge G-u_+-m_+=\sigma$, $\sigma z=B$, and $Gz\ge B$ because $G\ge\sigma$. (H4): the three bounds on totals hold at the ends of the intervals, $x=z/(1+z)=B/(B+\sigma)$, and the vertex condition is assumed.
+
+For (a) and (b) the constants are in Table~\ref{tab:inst}. For the example box the three terms of the maximum that defines $B$ are $9/20$, $-2/5$ and $3/5$; for the balanced box they are $489/1000$, $-193/500$ and $307/500$. The last two rows of the table give, in exact rational arithmetic, the smallest value over the nonzero vertices of each box of the ratio $\sum_S\Prm_p(S)\gamma_{|S|}\big/\sum_S\Prm_p(S)$; the condition $\Phi\ge0$ at a nonzero vertex says that this ratio is at least $\xi$, and $\Phi=0$ at the zero vertex. In both boxes the smallest values, attained at $(x,x,x)$ and at $(y,1,0)$, exceed $\xi$.
+
+For the balls, let a game be within $\rho$ of $\Gamma^*$. Its normalized entries, including the $d_i$, are within $2\rho$ of those of $\Gamma^*$. For $\rho=1/40$ this is $1/20$, and every interval of the example box extends at least $1/20$ on both sides of the benchmark value (exactly $1/20$ for $u$). For $\rho=57/1000$ it is $\theta$. In both cases $d_i\le-1+2\rho<0$, so the first part applies with some $d_i<0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Constants of the four instances of Theorem~\ref{thm:main} centred at the benchmark. The last two rows are the smallest ratios of expected total reward bound to quitting probability over the nonzero vertices of $[0,x]^3$ and of $[0,y]\times[0,1]\times\{0\}$; both must be at least $\xi$.}\label{tab:inst}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\toprule
+ & example box & balanced box & ball, $\rho=\frac{139}{2000}$ & ball, $\rho=\frac{9}{100}$\\
+ & Cor.~\ref{cor:box}(a) & Cor.~\ref{cor:box}(b) & Cor.~\ref{cor:ball139} & Cor.~\ref{cor:ball009}\\
+\midrule
+$q$ & $1/2$ & $1/2$ & $1/2$ & $4/9$\\
+$B$ & $3/5$ & $307/500$ & $639/1000$ & $281/450$\\
+$G$ & $14/5$ & $693/250$ & $2861/1000$ & $141/50$\\
+$\sigma$ & $7/5$ & $647/500$ & $184/125$ & $139/100$\\
+$E$ & $0$ & $0$ & $0$ & $41/50$\\
+$z$ & $3/7$ & $307/647$ & $639/1472$ & $7379/20000$\\
+$x$ & $3/10$ & $307/954$ & $639/2111$ & $7379/27379$\\
+$y$ & $3/17$ & $307/1693$ & $639/3500$ & $281/1550$\\
+$K$ & $4/5$ & $193/250$ & $361/500$ & $16/25$\\
+$P$ & $-1$ & $-273/250$ & $-1167/1000$ & $-129/100$\\
+$R$ & $-33/10$ & $-1671/500$ & $-3417/1000$ & $-177/50$\\
+$\xi$ & $1/10$ & $1/1000$ & $1/2000$ & $1/500$\\
+\midrule
+full box & $\dfrac{83}{730}$ & $\dfrac{1904841}{972981500}$ & $\dfrac{1650893}{3243499000}$ & $\dfrac{205683543}{84859482050}$\\[6pt]
+pair box & $\dfrac{41}{85}$ & $\dfrac{183687}{423250}$ & $\dfrac{1319929}{3500000}$ & $\dfrac{44967}{155000}$\\[4pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Balls in the raw entries}
+
+The balanced box is close to the largest that Corollary~\ref{cor:box} certifies with these choices. Larger balls are obtained by applying Theorem~\ref{thm:main} directly to the set $\cC_\rho$ of normalized tables of the games in the ball of radius $\rho$. This set is not a product of intervals: the normalized entries of a player all contain the same raw reward for quitting alone, so they are not independent. This does not matter, because Theorem~\ref{thm:main} asks for inequalities that hold table by table, and each quantity in (H1)--(H4) is a fixed linear combination of raw entries, each of which lies within $\rho$ of its benchmark value. Counting the raw entries in each combination gives the following bounds.
+
+\begin{lemma}[Bounds on a ball]\label{lem:ball}
+Let $0\le\rho<1/8$ and $q\in(0,1)$. For every game within $\rho$ of $\Gamma^*$ and every $i$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=2pt]
+\item $L_i\ge2-2\rho$; $m_i,v_i,t_i\ge1-2\rho$; $\frac14-2\rho\le u_i\le\frac14+2\rho$; $c_i\ge1-2\rho$; $d_i\le-1+2\rho$; and \textup{(H1)} holds;
+\item the three expressions in \textup{(H2)} are at least $\frac54q-1-2\rho$, $\ 2-3q-2\rho$ and $-q-2\rho$;
+\item $a_i\le\frac54+2\rho$, $\ b_i\ge3-2\rho$, $\ b_i-a_i\ge\frac74-4\rho$;
+\item $L_i-m_i\ge1-4\rho$, $\ u_i-v_i+w_i\ge-\frac34-6\rho$, $\ -(t_0+t_1+t_2)\ge-3-6\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each normalized entry is a difference of two raw entries, and $c_i=r_i(\{i+1,i-1\})-r_i(\{0,1,2\})$ is one as well. For $\rho<1/8$ these bounds give $u_i>0$ and $\max_ju_j\le\frac14+2\rho<1-2\rho\le\min_j\min(v_j,t_j)$. (ii) Each expression has the form $q\,r_i(S\cup\{i\})+(1-q)\,r_i(S)-r_i(\{i\})$ for a nonempty set $S$ of opponents; its coefficients have absolute values $q$, $1-q$ and $1$, so it is within $2\rho$ of its value at $\Gamma^*$, which is $\frac14q-(1-q)$, $-q+2(1-q)$ or $-q$. (iii) $a_i$ and $b_i$ are differences of two raw entries, with benchmark values $\frac54$ and $3$, and $b_i-a_i$ combines four different raw entries of player $i$ with coefficients $\pm1$. (iv) $L_i-m_i=r_{i+1}(\{i\})-r_{i+1}(\{i+1\})+r_{i-1}(\{i\})-r_{i-1}(\{i-1\})$ has four raw entries and benchmark value $1$; the other two totals have six raw entries each, three rewards and three rewards for quitting alone, and benchmark values $-\frac34$ and $-3$.
+\end{proof}
+
+Note that (iii) gives $b_i-a_i\ge\frac74-4\rho$, whereas the smallest box of normalized entries that contains the ball, the balanced box with $\theta=2\rho$, gives only $\sigma=\frac74-8\rho$.
+
+\begin{corollary}[Radius $139/2000$]\label{cor:ball139}
+No game in the closed ball of radius $\rho=139/2000$ centred at $\Gamma^*$ has an exact Nash equilibrium in independent strategies.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:main} to $\cC_\rho$ with $q=1/2$, $E=0$ and the constants of the third column of Table~\ref{tab:inst}. (H1) is Lemma~\ref{lem:ball}(i); here $u_i\ge111/1000$, $u_i\le389/1000$ and $v_i,t_i\ge861/1000$. (H2): by Lemma~\ref{lem:ball}(ii) with $q=1/2$ the three expressions are at least $-\frac38-2\rho$, $\frac12-2\rho$ and $-\frac12-2\rho$, so $B=\frac12+2\rho=639/1000$ will do. (H3): $G=3-2\rho$, $\sigma=\frac74-4\rho$ and $z=B/\sigma$, so that $\sigma z=B$ and $Gz\ge B$. (H4): $K=1-4\rho$, $P=-\frac34-6\rho$, $R=-3-6\rho$ by Lemma~\ref{lem:ball}(iv); with $\xi=1/2000$ the smallest vertex ratios are those of Table~\ref{tab:inst}, computed in exact rational arithmetic. The first exceeds $\xi$ by $58287/6486998000$. Finally $d_i\le-861/1000<0$.
+\end{proof}
+
+\begin{corollary}[Radius $9/100$]\label{cor:ball009}
+No game in the closed ball of radius $\rho=9/100$ centred at $\Gamma^*$ has an exact Nash equilibrium in independent strategies.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:main} to $\cC_\rho$ with the constants of the last column of Table~\ref{tab:inst}. Two things change with respect to Corollary~\ref{cor:ball139}. First, $q=4/9$: by Lemma~\ref{lem:ball}(ii) the three expressions in (H2) are at least $-\frac49-2\rho$, $\frac23-2\rho$ and $-\frac49-2\rho$, so $B=\frac49+2\rho=281/450$ will do. Second, the product term is kept: $E=1-2\rho=41/50$ by Lemma~\ref{lem:ball}(i), with $G=3-2\rho=141/50$ and $\sigma=\frac74-4\rho=139/100$. For $z=7379/20000$, in exact rational arithmetic,
+\[
+Gz-B=\frac{3743951}{9000000},\qquad\sigma z+Ez^2-B=\frac{3207529}{180000000000},
+\]
+both positive, so (H3) holds. (H1) is Lemma~\ref{lem:ball}(i), with $u_i\le43/100<41/50\le\min(v_j,t_j)$. For (H4), $K=1-4\rho$, $P=-\frac34-6\rho$ and $R=-3-6\rho$, and with $\xi=1/500$ the smallest vertex ratios are those of Table~\ref{tab:inst}. Finally $d_i\le-41/50<0$.
+\end{proof}
+
+The second margin in the last proof is small: $z=7379/20000$ is the smallest multiple of $1/20000$ for which (H3) holds at this radius with these constants. The radii of Corollaries~\ref{cor:box} to~\ref{cor:ball009} are what the stated choices of $q$, $z$ and $\xi$ reach. They say nothing about games farther from $\Gamma^*$.
+
+\subsection{Solan's family and its boundary}
+
+\begin{corollary}[Solan's family with bonuses in $(0,1)$]\label{rem:solan}
+Let $u_0,u_1,u_2\in(0,1)$ and consider the normalized table with $L_i=2$, $m_i=v_i=t_i=1$, $w_i=0$ and these $u_i$, with $d_i=-1$ for all $i$. This game has no exact Nash equilibrium in independent strategies. For $u_0=u_1=u_2=\varepsilon$ it is the game $G_\varepsilon$ of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}), whose Theorem~2.1 covers $\varepsilon>0$ sufficiently small, and for periodic profiles see \hyperlink{cite.gershuni2026}{Gershuni} (\hyperlink{cite.gershuni2026}{2026}); in particular $G_\varepsilon$ has no exact Nash equilibrium in independent strategies for every $\varepsilon\in(0,1)$.
+\end{corollary}
+
+\begin{proof}
+We apply Theorem~\ref{thm:main} to the set that consists of this table. Let $u_+=\max_ju_j<1$ and take $q=1/2$, $E=0$. (H1) holds since $c_i=1$ and $u_+<1=\min(v_j,t_j)$. In (H2) the three expressions are $(u_i-1)/2\ge-\frac12$, $\frac12$ and $-\frac12$, so $B=\frac12$. In (H3), $b_i=3=G$ and $b_i-a_i=2-u_i\ge2-u_+=\sigma$, and $z=B/\sigma$ gives
+\[
+x=\frac{z}{1+z}=\frac{1}{5-2u_+}<\frac13,\qquad y=\frac{B}{B+G}=\frac17 .
+\]
+In (H4) take $K=1$, $P=-1$ (the pair total is $u_i-1>-1$) and $R=-3$. With $\xi=0$, the values of $\Phi$ at the vertices $(x,0,0)$, $(x,x,0)$, $(x,x,x)$, and at $(y,0,0)$, $(0,1,0)$, $(y,1,0)$, are
+\[
+x,\qquad x(2-3x),\qquad 3x(1-3x+x^2);\qquad y,\qquad 1,\qquad 1-2y=\tfrac57 ,
+\]
+and the other vertices follow by symmetry. All six are positive because $0<x<1/3$. Since $\Phi$ depends continuously on $\xi$ and there are finitely many vertices, $\Phi\ge0$ at all vertices for some $\xi>0$. This is (H4). Since $d_i=-1<0$, Theorem~\ref{thm:main} gives the claim.
+\end{proof}
+
+\begin{remark}[The boundary game]\label{rem:boundary}
+For $\varepsilon=0$ the table of Corollary~\ref{rem:solan} is the game of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}), and the hypothesis $u_i>0$ of (H1) fails. It must fail, because that game has an equilibrium: the players take turns in the order $0,1,2,0,\dots$, and the player whose turn it is quits with probability $1/2$. In normalized payoffs, the player whose turn it is has value $0$, the next player has value $1$ and the previous player has value $0$. The active player is indifferent, since continuing gives $\frac12(-1)+\frac14\cdot2+\frac14\cdot0=0$. The next player would get $-\frac12$ by quitting, and the previous player would get $\frac12u=0$, which equals its value. Proposition~\ref{prop:regret} below confirms that no deviation, including never quitting, is profitable. In the proof of Theorem~\ref{thm:main} the step that fails at $u_i=0$ is Step~7(b): a change of the active player from $i$ to $i+1$ is excluded there by the strict gain $u_ip'>0$. For $\varepsilon>0$ the same rotation is not an equilibrium: the player before the active one gains $\varepsilon/2$ by quitting.
+\end{remark}
+
+\section{Tournament families with \texorpdfstring{$n\ge3$}{n >= 3} players}\label{sec:tour}
+
+\subsection{The class and the theorem}
+
+Let $n\ge3$. A \emph{tournament} on the set $J$ of players assigns to every pair of players one direction. We write $i\to j$ and say that $i$ \emph{beats} $j$; then $j$ is a \emph{victim} of $i$ and $i$ is an \emph{attacker} of $j$. We consider tournaments in which \emph{every player has at least one attacker}. Such tournaments exist for every $n\ge3$; an example is any tournament that contains the cycle $0\to1\to\dots\to n-1\to0$. For three players the only one is the cycle, and the cyclic structure of Section~\ref{sec:model} is the case $i\to i+1$.
+
+Fix such a tournament and intervals with finite ends. The class consists of the normalized tables that satisfy the conditions of Table~\ref{tab:tour}, each reward separately.
+
+\begin{table}[ht]
+\centering
+\caption{The tournament class: normalized rewards and their intervals.}\label{tab:tour}
+\begin{tabular}{ll}
+\toprule
+Reward & Interval\\
+\midrule
+only $i$ quits: a victim of $i$ & $[L_-,L_+]$\\
+only $i$ quits: an attacker of $i$ & $[-m_+,-m_-]$\\
+exactly $i$ and $j$ quit, $i\to j$: player $i$; player $j$ & $[u_-,u_+]$; $[-v_+,-v_-]$\\
+two or more players quit: a player who does not quit & $[w_-,w_+]$\\
+three or more players quit: a player who quits & $[-t_+,-t_-]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Assume $m_-,u_-,v_-,t_->0$ and $w_-\ge0$, and define
+\[
+C=\max(v_+,t_+),\qquad\chi=\frac{u_-+m_-}{u_-+m_-+t_++w_+},\qquad\kappa=L_-+v_--(n-2)(u_++m_+).
+\]
+
+\begin{theorem}\label{thm:tour}
+Let $n\ge3$, and let a tournament in which every player has at least one attacker and intervals as above be given. Suppose
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=3.2em,itemsep=1pt,topsep=3pt]
+\item $L_-\,\chi/(n-2)>C$,
+\item $\kappa>(n-1)\,C$,
+\item $L_->(n-2)\,m_+$.
+\end{enumerate}
+Then every game whose normalized table is in the class has an exact Nash equilibrium in independent strategies if and only if $d_i\ge0$ for all $i$. In that case never quitting is an equilibrium.
+\end{theorem}
+
+The three conditions are a sufficient test, not a classification. For $n=3$ the test differs from that of Theorem~\ref{thm:main}: the benchmark $\Gamma^*$ has $C=1$ and $\kappa=7/4<2$, so it fails (T2), and Theorem~\ref{thm:tour} is silent on it.
+
+\begin{proof}
+The case $d_i\ge0$ for all $i$ is Lemma~\ref{lem:absorb}. Let $d_i<0$ for some $i$ and suppose that a profile is an equilibrium. We write $p_k,\omega_k,Y_k$ for the quantities at the current date and $Y_k'$ for the values at the next date.
+
+\emph{Step 1: a floor.} A player who quits receives $0$ if it is alone, $u>0$ or $-v\ge-C$ in a pair, and $-t\ge-C$ with two or more others. Hence, whatever the opponents do,
+\begin{equation}\label{eq:floor}
+Q_k\ \ge\ -C\cdot\Prm(\text{some opponent of $k$ quits at this date})\ \ge\ -C ,
+\end{equation}
+and $Y_k\ge-C$ at every reached date by Lemma~\ref{lem:splice}(i).
+
+\emph{Step 2: nobody quits for certain, and every date is reached.} Let $t$ be reached and suppose $p_j=1$. The game ends at $t$. A victim $k$ of $j$ that quits is the loser of the pair $\{j,k\}$ or a quitter among three or more, and receives a negative reward; if it continues it receives $L>0$ when $j$ is alone and $w\ge0$ otherwise. So $p_k=0$ for every victim $k$ of $j$: otherwise $Y_k=Q_k$ by Lemma~\ref{lem:splice}(ii), and a plan that continues at $t$ would pay strictly more, against Lemma~\ref{lem:splice}(i). Hence only attackers of $j$ can be active besides $j$. By assumption $j$ has an attacker. We distinguish four cases.
+
+\emph{An attacker $a$ of $j$ has $p_a=1$.} Then $j$ is a victim of a player who quits for certain, and the argument just given, applied to $a$, shows $p_j=0$. Contradiction.
+
+\emph{No attacker of $j$ is active.} Then $j$ quits alone. An attacker of $j$ receives $-m<0$, and would receive $u>0$ by quitting; this contradicts Lemma~\ref{lem:splice}(i).
+
+\emph{Exactly one attacker $a$ of $j$ is active, with $p_a<1$.} It faces $j$ alone, so $Q_a=u>0>-m=N_a$. But $Q_a=N_a$ by Lemma~\ref{lem:splice}(ii) and (iii). Contradiction.
+
+\emph{At least two attackers of $j$ are active, all with probability below one.} Let $a$ be one of them and let $\pi_a$ be the probability that some other attacker of $j$ quits. If no other attacker quits, quitting instead of continuing changes the reward of $a$ from $-m$ to $u$, a gain of at least $u_-+m_-$. If some do, it changes it from a reward $w$ of a player outside a set of two or more quitters to a reward $-t$ of a quitter among three or more, a loss of at most $t_++w_+$. Player $a$ is indifferent (Lemma~\ref{lem:splice}), so $(1-\pi_a)(u_-+m_-)\le\pi_a(t_++w_+)$, that is, $\pi_a\ge\chi$. There are at most $n-2$ other attackers, so one of them, $r$, has $p_r\ge\chi/(n-2)$, and then $\omega_r\ge\chi/(n-2)$. Let $P_0>0$ be the probability that no attacker of $j$ quits; the probability that $r$ is the only attacker who quits is $P_0\,\omega_r$. Consider the plan of player $j$ that continues at $t$ and quits at $t+1$. If only $r$ quits at $t$, $j$ receives at least $L_-$; if another single attacker or several attackers quit, it receives $L>0$ or $w\ge0$; if no attacker quits, the game goes on to date $t+1$, where quitting pays at least $-C$ by \eqref{eq:floor}, whatever the opponents do there. The plan pays at least
+\[
+P_0\,\omega_rL_--P_0\,C\ \ge\ P_0\Bigl(\frac{L_-\chi}{n-2}-C\Bigr)\ >\ 0
+\]
+by (T1). But $Y_j=Q_j\le0$, since a player who quits together with one or more of its attackers receives a negative reward. This contradicts Lemma~\ref{lem:splice}(i).
+
+So $p_k<1$ for all $k$ at every reached date, and by induction every date is reached.
+
+\emph{Step 3: absorption.} By Lemma~\ref{lem:absorb} somebody quits with probability one. Let $h^t=1-\prod_k(1-p_k^t)<1$ be the probability that the game ends at date $t$ given that $t$ is reached. Since $\prod_t(1-h^t)=0$ and every $h^t<1$, we have $\sum_th^t=\infty$.
+
+\emph{Step 4: coefficients.} For an active player $i$, \eqref{eq:odds} gives $Y_i'=\sum_{S\ne\emptyset}\omega^S[r_i(S\cup\{i\})-r_i(S)]$, where $S$ runs over sets of opponents. The coefficient of a single opponent $k$ is $u+m\in(0,u_++m_+]$ if $k$ is a victim of $i$ and $-(v+L)\le-(L_-+v_-)$ if $k$ is an attacker of $i$; the coefficient of a set of two or more opponents is $-(t+w)<0$. For a player $i$ that is not active, \eqref{eq:inactive} gives $Y_i'=DY_i-\beta_i$ with $D=1/(1-h)\ge1+h$.
+
+\emph{Step 5: a date with two or more active players creates a negative value.} At such a date call an active player a \emph{sink} if every other active player beats it. There is at most one sink, since of two sinks each would beat the other. An active player that is not a sink has an active victim, and at least one active player is not a sink. Let $M>0$ be the largest odds among the active players that are not sinks. We claim that
+\begin{equation}\label{eq:kappaM}
+Y_i'\le-\kappa M\quad\text{for some player }i .
+\end{equation}
+If there is a sink $s$, all single-opponent coefficients in its expansion are at most $-(L_-+v_-)$ and no other term is positive, so $Y_s'\le-(L_-+v_-)M\le-\kappa M$. If there is no sink, let $k^*$ be an active player with odds $M$ and let $i$ be an active victim of $k^*$. In the expansion of $Y_i'$ the term of $k^*$ is at most $-(L_-+v_-)M$, each of the at most $n-2$ other single-opponent terms is at most $(u_++m_+)M$, because all active players have odds at most $M$, and no remaining term is positive. So $Y_i'\le-\kappa M$.
+
+\emph{Step 6: a negative value at a date with two or more active players.} With the notation of Step~5, let $Y_j<0$. We claim that
+\begin{equation}\label{eq:either}
+-Y_j\le(n-1)\,C\,M\qquad\text{or}\qquad Y_j'\le D\,Y_j .
+\end{equation}
+\emph{Case 1: there is no sink, or $j$ is the sink, or $j$ beats the sink.} If $j$ quits and the only opponent who quits is a sink that $j$ beats, $j$ receives $u>0$. In every other event in which some opponent quits, an active opponent that is not a sink quits; there are at most $n-1$ of them, each with probability at most its odds, hence at most $M$. Arguing as for \eqref{eq:floor}, $Q_j\ge-C(n-1)M$, and $-Y_j\le-Q_j\le(n-1)CM$.
+
+\emph{Case 2: there is a sink $s\ne j$ and $s$ beats $j$.} Then $j$ is not active, because every active player other than $s$ beats $s$. So $Y_j'=DY_j-\beta_j$. If $\beta_j\ge0$, then $Y_j'\le DY_j$. Let $\beta_j<0$. In $\beta_j=\sum_{S\ne\emptyset}\omega^Sr_j(S)$ the term of $\{s\}$ is at least $L_-\omega_s$, since $j$ is a victim of $s$; each of the at most $n-2$ other single-opponent terms is at least $-m_+M$; and the terms of larger sets are nonnegative, since there $j$ is a player who does not quit. Hence $L_-\omega_s-(n-2)m_+M\le\beta_j<0$, and (T3) gives $\omega_s<M$. All active players then have odds at most $M$, there are at most $n-1$ of them, and \eqref{eq:floor} gives $-Y_j\le-Q_j\le(n-1)CM$.
+
+\emph{Step 7: negative values grow.} Let $\eta=\min\{1,\ \kappa/((n-1)C)-1\}$, which is positive by (T2). We show that at every date
+\begin{equation}\label{eq:grow}
+\min_kY_k<0\quad\Longrightarrow\quad\min_kY_k'\ \le\ (1+\eta h)\,\min_kY_k .
+\end{equation}
+\emph{Two or more active players.} Let $j$ attain the minimum. If $Y_j'\le DY_j$, then $Y_j'\le(1+h)Y_j\le(1+\eta h)Y_j$. Otherwise, by \eqref{eq:either} and \eqref{eq:kappaM}, some player $i$ has $Y_i'\le-\kappa M\le\frac{\kappa}{(n-1)C}\,Y_j\le(1+\eta)Y_j\le(1+\eta h)Y_j$.
+\emph{One active player $a$.} Its value is $Q_a=0$. An attacker $k$ of $a$ has $Y_k\ge Q_k=u\,p_a>0$. So a player $k$ with $Y_k<0$ is a victim of $a$ and is not active, and $\beta_k=\omega_ar_k(\{a\})>0$; hence $Y_k'\le DY_k\le(1+\eta h)Y_k$.
+\emph{No active player.} Then $h=0$ and $Y'=Y$.
+
+\emph{Step 8: no value is negative, and no date has two or more active players.} If $\min_kY_k^t<0$ at some date $t$, then \eqref{eq:grow} gives, for all $T>t$,
+\[
+\min_kY_k^T\ \le\ \prod_{s=t}^{T-1}(1+\eta h^s)\,\min_kY_k^t\ \le\ \Bigl(1+\eta\sum_{s=t}^{T-1}h^s\Bigr)\min_kY_k^t ,
+\]
+which tends to $-\infty$ by Step~3. This is impossible, because values are bounded by $\bar r$. So $Y_k^t\ge0$ for all $k$ and $t$. By \eqref{eq:kappaM}, a date with two or more active players would be followed by a date with a negative value. Hence every date has at most one active player.
+
+\emph{Step 9: the active player cannot change.} Not all dates are idle (Step~3). Let $a$ be active at date $t$; then $Y_a^t=0$ and $Y_a^{t+1}=0$ by Lemma~\ref{lem:splice}(iii). Suppose that the next date with an active player, $s$, has an active player $j\ne a$ with probability $p'$; the values at $s$ are those at $t+1$. If $j$ is a victim of $a$, then $a$ could quit at $s$ and win the pair: $Y_a^s\ge u\,p'>0$, against $Y_a^s=0$. If $j$ is an attacker of $a$, then $Y_j^{t+1}=Y_j^s=0$ and, since $j$ is not active at $t$, $Y_j^t=p_a^t\,r_j(\{a\})+(1-p_a^t)\cdot0<0$, against Step~8. So one player $a$ is the only one who ever quits, and it quits with probability one. An attacker of $a$, which exists by assumption, then has the value $-m<0$ at every date, against Step~8.
+\end{proof}
+
+\begin{remark}[Which tournaments are covered]\label{rem:arc}
+Theorem~\ref{thm:tour} covers exactly the tournaments in which every player has an attacker. A player without a victim is allowed. The assumption is used twice, in Steps~2 and~9, and it cannot be dropped. Suppose that player $i$ has no attacker, so that every other player is its victim, and that $d_i\le0$. Let player $i$ quit with a fixed probability in $(0,1)$ at every date and let nobody else ever quit. Player $i$ receives $0$ and cannot do better. Every other player receives a reward $L>0$; a plan that quits would replace this reward, with positive probability, by $0$ or by the loser's reward $-v<0$. This profile is an equilibrium, also when all $d_k$ are negative, so the conclusion of the theorem fails.
+\end{remark}
+
+\subsection{A box and a ball for every \texorpdfstring{$n$}{n}}
+
+\begin{corollary}\label{cor:tourbox}
+Let $n\ge3$ and fix a tournament in which every player has an attacker. The intervals
+\[
+L\in\bigl[3(n-2),\,3(n-2)+\tfrac15\bigr],\qquad m,v,t\in\bigl[\tfrac9{10},\tfrac{11}{10}\bigr],\qquad u\in\bigl[\tfrac15,\tfrac3{10}\bigr],\qquad w\in\bigl[\tfrac1{50},\tfrac1{10}\bigr]
+\]
+satisfy \textup{(T1)--(T3)}, with
+\[
+C=\frac{11}{10},\qquad\chi=\frac{11}{23},\qquad\kappa=\frac85(n-2)+\frac9{10},
+\]
+and with the margins
+\[
+\frac{L_-\chi}{n-2}-C=\frac{77}{230},\qquad\kappa-(n-1)C=\frac{5n-12}{10},\qquad L_--(n-2)m_+=\frac{19}{10}(n-2).
+\]
+Consequently, let $\Gamma_n$ be a game whose normalized table has the midpoint of each interval in every entry and $d_i=-1$ for all $i$. Then no game within distance $1/50$ of $\Gamma_n$, in the supremum norm on all $n2^n$ raw entries, has an exact Nash equilibrium in independent strategies.
+\end{corollary}
+
+\begin{proof}
+$C=\max(\frac{11}{10},\frac{11}{10})$; $u_-+m_-=\frac{11}{10}$ and $t_++w_+=\frac{12}{10}$ give $\chi=\frac{11}{23}$; and $\kappa=3(n-2)+\frac9{10}-(n-2)\bigl(\frac3{10}+\frac{11}{10}\bigr)$. Then $L_-\chi/(n-2)=\frac{33}{23}$ and $\frac{33}{23}-\frac{11}{10}=\frac{77}{230}$; $\kappa-(n-1)\frac{11}{10}=\frac{16(n-2)+9-11(n-1)}{10}=\frac{5n-12}{10}>0$ for $n\ge3$; and $3(n-2)-\frac{11}{10}(n-2)=\frac{19}{10}(n-2)>0$. The sign conditions $m_-,u_-,v_-,t_->0$ and $w_-\ge0$ hold.
+
+For the ball, a game within $1/50$ of $\Gamma_n$ has normalized entries within $1/25$ of the midpoints. The half-widths of the intervals are $\frac1{10}$ for $L$, $m$, $v$ and $t$, $\frac1{20}$ for $u$ and $\frac1{25}$ for $w$, so every normalized reward stays in its interval; for $w$ the bound is attained at both ends. The class of Theorem~\ref{thm:tour} restricts each reward separately, so the table is in the class, and $d_i\le-1+\frac1{25}<0$.
+\end{proof}
+
+In the proof of Theorem~\ref{thm:tour} the growth rate for this box is $\eta=(5n-12)/(11(n-1))$, which is $3/22$ at $n=3$ and increases with $n$. The ball of Corollary~\ref{cor:tourbox} has nonempty interior in the space of the $n2^n$ raw entries, so the set of games without exact equilibrium has nonempty interior for every $n\ge3$.
+
+\section{Exact regret of a periodic profile}\label{sec:regret}
+
+This section is about any quitting game with a set $J$ of $n\ge2$ players, normalized or not. A profile is \emph{periodic with period $\ell\ge1$} if the quit probability of every player at a date depends only on the date modulo $\ell$. In this section dates are numbered $0,1,2,\dots$, date $k$ has \emph{phase} $k\bmod\ell$, and $p_j^s\in[0,1]$ is the quit probability of player $j$ at phase $s$; probabilities $0$ and $1$ are allowed. The \emph{regret} of player $i$ at phase $s$ is the largest gain that $i$ can obtain by a unilateral deviation in the game that starts at a date of phase $s$. A deviation is an arbitrary plan: a law on the first quit dates and on never quitting.
+
+Fix a player $i$. For each phase $s$ let, with the probabilities of phase $s$,
+\[
+Q_s=\sum_{S\subseteq J\setminus\{i\}}\Prm_{-i}(S)\,r_i(S\cup\{i\}),\qquad\mu_s=\sum_{\emptyset\ne S\subseteq J\setminus\{i\}}\Prm_{-i}(S)\,r_i(S),\qquad\lambda_s=\Prm_{-i}(\emptyset).
+\]
+These are the payoff to $i$ from quitting at a date of phase $s$, the expected reward that $i$ collects at such a date from its opponents' quitting when it continues, and the probability that all opponents continue. Define the two \emph{lap} quantities
+\[
+\Lambda=\prod_{s=0}^{\ell-1}\lambda_s,\qquad\Theta=\sum_{s=0}^{\ell-1}\Bigl(\prod_{s'<s}\lambda_{s'}\Bigr)\mu_s :
+\]
+$\Lambda$ is the probability that no opponent quits during one period, and $\Theta$ is the expected reward that player $i$ collects during one period in which it continues. If player $i$ continues for one period and then holds a continuation worth $\zeta$, its payoff is $\Theta+\Lambda\zeta$. For $k\ge0$ let $U_k$ be the payoff of the plan ``continue at dates $0,\dots,k-1$ and quit at date $k$'', and let $U_\infty$ be the payoff of never quitting.
+
+\begin{proposition}\label{prop:regret}
+For the game that starts at phase $0$ and a player $i$:
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=2pt]
+\item For all $k\ge0$ and $0\le r<\ell$, $U_{k\ell+r}=\Theta(1+\Lambda+\dots+\Lambda^{k-1})+\Lambda^kU_r$. If $\Lambda<1$, then with $\nu=\Theta/(1-\Lambda)$,
+\[
+U_{k\ell+r}=\nu+\Lambda^k(U_r-\nu)\qquad(k\ge0),\qquad U_\infty=\nu .
+\]
+If $\Lambda=1$, then $U_{k\ell+r}=U_r=r_i(\{i\})$ and $U_\infty=d_i$.
+\item The supremum of the payoff of player $i$ over all plans is $W_0=\max\{U_0,\dots,U_{\ell-1},U_\infty\}$.
+\item Let $W_s$ be this supremum for the game that starts at phase $s$, and $V_s$ the payoff of player $i$ under the profile there. With $g_s=p_i^sQ_s+(1-p_i^s)\mu_s$ and $\bar\lambda_s=(1-p_i^s)\lambda_s$, put $\bar\Lambda=\prod_s\bar\lambda_s$ and $\bar\Theta=\sum_s(\prod_{s'<s}\bar\lambda_{s'})g_s$. Then $V_0=\bar\Theta/(1-\bar\Lambda)$ if $\bar\Lambda<1$ and $V_0=d_i$ if $\bar\Lambda=1$, and, with $V_\ell=V_0$ and $W_\ell=W_0$,
+\[
+V_s=g_s+\bar\lambda_sV_{s+1},\qquad W_s=\max\bigl\{Q_s,\ \mu_s+\lambda_sW_{s+1}\bigr\}\qquad(s=\ell-1,\dots,1).
+\]
+The regret of player $i$ at phase $s$ is $W_s-V_s$.
+\item Given the numbers $Q_s$, $\mu_s$, $\lambda_s$ and $p_i^s$, all $V_s$ and $W_s$ are obtained with a number of additions, multiplications, divisions and comparisons that is linear in $\ell$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By definition $U_k=\sum_{s<k}\bigl(\prod_{s'<s}\lambda_{s'}\bigr)\mu_s+\bigl(\prod_{s'<k}\lambda_{s'}\bigr)Q_k$, with phases read modulo $\ell$. Splitting the first $k\ell$ dates into $k$ periods gives the first formula. For $\Lambda<1$ the geometric sum is $\nu(1-\Lambda^k)$. Never quitting collects $\Theta$ in each period that is reached and $d_i$ with probability $\lim_k\Lambda^k=0$, so $U_\infty=\Theta\sum_k\Lambda^k=\nu$. If $\Lambda=1$, every $\lambda_s$ is $1$: no opponent ever quits, every $\mu_s$ is zero, $\Theta=0$, quitting at any date pays the reward for quitting alone, and never quitting pays $d_i$.
+
+(b) If $\Lambda<1$, part (a) shows that $U_{k\ell+r}$ is a convex combination of $\nu=U_\infty$ and $U_r$, with weights $1-\Lambda^k$ and $\Lambda^k$; this includes $\Lambda=0$, when an opponent quits for certain in every period. If $\Lambda=1$, $U_{k\ell+r}=U_r$. In both cases no pure plan pays more than $W_0$. The payoff of an arbitrary plan is the average of the payoffs $U_k$, $k\le\infty$, with the weights that the plan gives to the first quit dates, because the opponents' strategies are fixed and payoffs are bounded. So no plan pays more than $W_0$, and $W_0$ is attained.
+
+(c) The formula for $V_0$ is (a) for never quitting, applied to the lap quantities of the profile itself: one period transforms a continuation value $\zeta$ into $\bar\Theta+\bar\Lambda\zeta$, and if $\bar\Lambda=1$ nobody ever quits. The recursion for $V_s$ is the definition of the payoff. For $W_s$: a plan from phase $s$ quits at once with some probability, with payoff $Q_s$, and otherwise continues, collects $\mu_s$ and, with probability $\lambda_s\ge0$, follows a plan from phase $s+1$. The supremum is therefore $\max\{Q_s,\mu_s+\lambda_sW_{s+1}\}$. Periodicity gives $W_\ell=W_0$, which is known from (b), and going backwards from $s=\ell-1$ gives all phases.
+
+(d) The products $\prod_{s'<s}\lambda_{s'}$ and the partial sums in $U_0,\dots,U_{\ell-1}$, $\Theta$ and $\bar\Theta$ are computed in one pass, and each recursion in (c) is one pass.
+\end{proof}
+
+Three comments. First, the numbers $Q_s$, $\mu_s$ and $\lambda_s$ are sums over the $2^{n-1}$ sets of opponents, and in exact rational arithmetic the lengths of the numerators and denominators can grow with $\ell$; part (d) counts operations after these sums and does not bound bit lengths. Second, a periodic profile is an equilibrium of the game that starts at phase $0$ if and only if $W_0-V_0=0$ for every player; the largest regret over all phases is a different, more demanding, measure, since phases that the profile does not reach also count. Third, the proposition evaluates a profile that is supplied; it does not search for one. By Theorem~2.2 of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}), in the family $G_\varepsilon$ with $\varepsilon>0$ sufficiently small the period of a periodic $\delta$-equilibrium must grow without bound as $\delta\to0$, which is the situation in which a recursion that is linear in the period is useful. The reduction to first quit dates within one period and never quitting is elementary; the programs of \hyperlink{cite.uniform2026}{{UNIFORM Lab}} (\hyperlink{cite.uniform2026}{2026}) and \hyperlink{cite.cowgill2026simon}{Cowgill} (\hyperlink{cite.cowgill2026simon}{2026a}) mentioned in Section~\ref{sec:lit} evaluate periodic profiles exactly in other ways.
+
+For the boundary game of Remark~\ref{rem:boundary} and the rotation with probability $1/2$, the recursion gives regret zero for every player at every phase: for the player whose turn it is, in normalized payoffs, $\Lambda=\frac14$, $\Theta=\frac12(-1)+\frac14\cdot2=0$ and $U_\infty=0$, equal to its value.
+
+\section{Limits}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Theorems~\ref{thm:main} and~\ref{thm:tour} are sufficient conditions. A table for which the inequalities fail is not classified, and we do not describe the set of three-player games without exact equilibrium.
+\item The results are about exact Nash equilibria in independent strategies. They do not cover correlated strategies or strategies that depend on public signals.
+\item The radii $1/40$, $57/1000$, $139/2000$, $9/100$ and $1/50$ are not sharp. They are what the stated constants reach.
+\item Nothing is claimed about a positive lower bound on regret. The benchmark has $\delta$-equilibria for every $\delta>0$ by the theorem of \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}) for three-player absorbing games, as \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) notes; \hyperlink{cite.simon2007}{Simon} (\hyperlink{cite.simon2007}{2007}) proves the existence of approximate equilibria for escape games. For the tournament classes with four or more players we make no statement about approximate equilibria.
+\item Theorem~\ref{thm:tour} needs that every player has an attacker (Remark~\ref{rem:arc}), and for three players it does not cover the benchmark.
+\item Proposition~\ref{prop:regret} evaluates a given periodic profile. It gives no bound on the period needed for a given regret.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} All statements of the paper are proved in the text: Lemmas~\ref{lem:splice}, \ref{lem:absorb} and~\ref{lem:ball}, Theorem~\ref{thm:main}, Corollaries~\ref{cor:box}, \ref{cor:ball139}, \ref{cor:ball009} and~\ref{rem:solan}, Remarks~\ref{rem:boundary} and~\ref{rem:arc}, Theorem~\ref{thm:tour}, Corollary~\ref{cor:tourbox} and Proposition~\ref{prop:regret}. The corollaries contain finite arithmetic: the constants of Table~\ref{tab:inst}, the sign of the polynomial $\Phi$ at twelve vertices in each instance, and the margins of Corollaries~\ref{cor:ball009} and~\ref{cor:tourbox}. This arithmetic is in exact rational numbers and can be checked by hand. The text states the constants, the margins and, for the vertices, the smallest ratios of Table~\ref{tab:inst}; the programs reproduce them, and their saved outputs list all vertex values. No statement rests on floating-point computation, and there is no conjecture.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: the conditions are sufficient and classify no table that fails them; the equilibria excluded are exact and in independent strategies, without correlation or public signals; the radii are not sharp; no positive lower bound on regret is claimed, and approximate equilibria of the benchmark exist.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/quitting-games-nonexistence-certificate}. Appendix~\ref{app:code} lists the programs by statement, and the file \texttt{code/README.md} gives the command of each.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{akrs2024}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock Absorption paths and equilibria in quitting games.
+\newblock \emph{Mathematical Programming}, 203\penalty0 (1--2):\penalty0
+  735--762, 2024.
+\newblock \doi{10.1007/s10107-022-01807-6}.
+
+\bibitem{akrs2026}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock The {APS} approach for undiscounted quitting games.
+\newblock \emph{International Journal of Game Theory}, 55\penalty0 (1), article
+  19, 2026.
+\newblock \doi{10.1007/s00182-026-00982-6}.
+
+\bibitem{cowgill2026simon}
+B. Cowgill.
+\newblock A periodic equilibrium in {Simon's} four-player quitting game.
+\newblock Manuscript with Lean formalization, GitHub repository
+  bocowgill/simon-quitting-game, commit 126bfc2, 20 November
+  2026a.
+\newblock \url{https://github.com/bocowgill/simon-quitting-game}.
+
+\bibitem{cowgill2026planar}
+B. Cowgill.
+\newblock Uniform {Nash} payoff in quitting games with planar singleton rewards.
+\newblock Manuscript with Lean formalization, GitHub repository
+  bocowgill/planar-quitting-games, file PROOF.md at commit 08c9bed, 27 November
+  2026b.
+\newblock \url{https://github.com/bocowgill/planar-quitting-games}.
+
+\bibitem{ftv1997}
+J. Flesch, F. Thuijsman, and O.~J. Vrieze.
+\newblock Cyclic {Markov} equilibria in stochastic games.
+\newblock \emph{International Journal of Game Theory}, 26\penalty0
+  (3):\penalty0 303--314, 1997.
+\newblock \doi{10.1007/BF01263273}.
+
+\bibitem{gershuni2026}
+E. Gershuni.
+\newblock {UniformEquilibrium}: a {Lean} development on uniform equilibrium in
+  stochastic games.
+\newblock GitHub repository elazarg/UniformEquilibrium, file
+  UniformEquilibrium/Quitting/Cycles/PerturbedCyclicWeightNoExactCycle.lean at
+  commit e96de52, 29 November 2026.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{simon2007}
+R.~S. Simon.
+\newblock The structure of non-zero-sum stochastic games.
+\newblock \emph{Advances in Applied Mathematics}, 38\penalty0 (1):\penalty0
+  1--26, 2007.
+\newblock \doi{10.1016/j.aam.2006.07.002}.
+
+\bibitem{simon2012}
+R.~S. Simon.
+\newblock A topological approach to quitting games.
+\newblock \emph{Mathematics of Operations Research}, 37\penalty0 (1):\penalty0
+  180--195, 2012.
+\newblock \doi{10.1287/moor.1110.0524}.
+
+\bibitem{solan1999}
+E. Solan.
+\newblock Three-player absorbing games.
+\newblock \emph{Mathematics of Operations Research}, 24\penalty0 (3):\penalty0
+  669--698, 1999.
+\newblock \doi{10.1287/moor.24.3.669}.
+
+\bibitem{solan2001}
+E. Solan.
+\newblock The dynamics of the {Nash} correspondence and $n$-player stochastic
+  games.
+\newblock \emph{International Game Theory Review}, 3\penalty0 (4):\penalty0
+  291--299, 2001.
+\newblock \doi{10.1142/S0219198901000488}.
+
+\bibitem{ss2020}
+E. Solan and O.~N. Solan.
+\newblock Quitting games and linear complementarity problems.
+\newblock \emph{Mathematics of Operations Research}, 45\penalty0 (2):\penalty0
+  434--454, 2020.
+\newblock \doi{10.1287/moor.2019.0996}.
+
+\bibitem{sv2001}
+E. Solan and N. Vieille.
+\newblock Quitting games.
+\newblock \emph{Mathematics of Operations Research}, 26\penalty0 (2):\penalty0
+  265--285, 2001.
+\newblock \doi{10.1287/moor.26.2.265.10549}.
+
+\bibitem{sv2003}
+E. Solan and N. Vieille.
+\newblock Quitting games -- {An} example.
+\newblock \emph{International Journal of Game Theory}, 31\penalty0
+  (3):\penalty0 365--381, 2003.
+\newblock \doi{10.1007/s001820200125}.
+
+\bibitem{uniform2026}
+{UNIFORM Lab}.
+\newblock Exact-arithmetic research workbench for quitting games.
+\newblock GitHub repository Hardonian/UNIFORM, version 1.0.0rc1, 14 November
+  2026.
+\newblock \url{https://github.com/Hardonian/UNIFORM}.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Programs}\label{app:code}
+
+The programs are in Python (version 3.10 or newer, standard library only, exact rational arithmetic with the module \texttt{fractions}) and are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}. The output of each program is saved as \texttt{code/outputs/<program>.txt}. No proof in this paper depends on a program; the programs reproduce the finite arithmetic that the text states. By statement:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]\raggedright
+\item Theorem~\ref{thm:main}, hypotheses (H1)--(H4) for the instances of Corollaries~\ref{cor:box}, \ref{cor:ball139} and~\ref{cor:ball009}, by enumeration of all vertices and of the corners of the balls in raw entries, and the failure of (H1) at the boundary game of Remark~\ref{rem:boundary}: \texttt{certificate\_instances.py}.
+\item Corollary~\ref{cor:box}, the example box and the balanced box (security level, caps $x$ and $y$, and smallest vertex ratios of Table~\ref{tab:inst}): \texttt{interval\_box\_vertices.py}, with the input file \texttt{box\_057.json} for the balanced box.
+\item The steps of the proof of Theorem~\ref{thm:main} on the example box (supports that can follow one another, security level, caps): \texttt{example\_box\_supports.py}.
+\item Corollaries~\ref{cor:ball139} and~\ref{cor:ball009}, constants and smallest vertex ratios: \texttt{raw\_ball\_radii.py}.
+\item Corollary~\ref{cor:ball009}, enumeration of the corners of the ball in raw entries: \texttt{raw\_ball\_009\_corners.py}.
+\item Proposition~\ref{prop:regret}: \texttt{periodic\_regret.py} (the recursion; the saved output is for the input file \texttt{boundary\_rotation.json}, the rotation of Remark~\ref{rem:boundary}) and \texttt{periodic\_regret\_tests.py} (comparison with a direct enumeration of first quit dates on named and random games).
+\item Remark~\ref{rem:boundary}, the rotation equilibrium of the boundary game: \texttt{rotation\_equilibrium.py}.
+\item Corollary~\ref{rem:solan}: \texttt{solan\_family\_stages.py} carries out steps of the proof of Theorem~\ref{thm:main} on Solan's family with the bonuses as parameters (what can follow each pair of active players, the bound of the value of each active player by the largest bonus, a negative value at a date at which all three are active). The six vertex values in the proof of the corollary are polynomial identities and are not computed by a program.
+\item Corollary~\ref{cor:tourbox}: \texttt{tournament\_certificate.py} and \texttt{tournament\_inputs.py} (the three margins for listed $n$) and \texttt{tournament\_constants.py} (the algebra for all $n$).
+\end{itemize}
+
+\end{document}

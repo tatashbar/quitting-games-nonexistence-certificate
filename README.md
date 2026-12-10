@@ -1,0 +1,59 @@
+# A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games
+
+Tohid Atashbar. Version v1.0, 10 December 2026. Not yet peer reviewed.
+
+## What this is
+
+A paper (`paper/quitting_certificate.pdf`, with its LaTeX source) and the programs that reproduce the exact
+arithmetic stated in it, with their saved outputs (`code/` and `code/outputs/`).
+
+## Summary
+
+In an undiscounted quitting game each player chooses at every date whether to continue or to quit, and the game
+ends as soon as somebody quits. Solan (2001) showed that a three-player quitting game with a cyclic payoff
+structure can have no exact Nash equilibrium, for a one-parameter family of games and a sufficiently small
+parameter. The paper gives a test that can be run on a payoff table or on a set of tables: finitely many
+inequalities (signs, a security level, caps on the odds of quitting, and a cubic polynomial at twelve points)
+under which a three-player game has an exact Nash equilibrium in independent strategies if and only if no player
+prefers quitting alone to perpetual continuation. When some player does, there is no equilibrium; when none
+does, never quitting is an equilibrium. The proof covers arbitrary strategies, with no restriction to
+stationary or periodic play. The inequalities are verified in exact rational arithmetic on the closed balls of
+radius 1/40, 57/1000, 139/2000 and 9/100, in the supremum norm on all 24 payoff entries, centred at the member
+1/4 of Solan's family, and on every member of that family with parameter in (0,1). A second test, built on a
+tournament among the players in which every player is beaten by somebody, gives for every number n >= 3 of
+players a set of tables without exact equilibrium, including a ball of radius 1/50 in all n 2^n payoff
+entries. Separately, the paper proves a recursion, linear in the period, for the exact regret of a given
+periodic profile against arbitrary unilateral deviations.
+
+Limits. The conditions are sufficient only: a table that fails them is not classified. The results concern
+exact equilibria in independent strategies, without correlation and without public signals. The radii are not
+sharp. Nothing is claimed about a positive lower bound on regret: the three-player benchmark has approximate
+equilibria of every precision (Solan 1999, 2001), and for the classes with four or more players the paper makes
+no statement about approximate equilibria. The tournament test needs that every player is beaten by somebody,
+and for three players it does not cover the benchmark. The regret recursion evaluates a profile that is given;
+it does not search for one. All statements are proved in the text; the finite arithmetic inside the corollaries
+is exact and can be checked by hand; its results are stated in the paper and all vertex values are in the saved
+outputs.
+
+## How to run
+
+Python 3.10 or newer; the standard library is enough (exact rational arithmetic with `fractions`), and SymPy is
+not needed. Each program is run from `code/`, for example `python3 certificate_instances.py`;
+`interval_box_vertices.py` is run once without arguments and once with `box_057.json`. `code/README.md` gives
+the command of each program and the statement of the paper that it supports. The saved outputs are in
+`code/outputs/`, one file `<program>.txt` per program. To rebuild the paper: `pdflatex quitting_certificate.tex`,
+three times, in `paper/`; the reference list is written out in the source, so no bibliography program is needed.
+
+## How this work was carried out
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable 5.2
+(Anthropic) and Astra 6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio ("The Studio"),
+https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance;
+see the section of that name in the paper. The author is responsible for the content and for any errors.
+
+The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
+Board, or IMF management.
+
+## Licence
+
+Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.

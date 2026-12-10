@@ -1,0 +1,5 @@
+{"cuts": [[3, 1, 0, 1, true, false], [3, 2, 1, -1, true, false], [3, 4, 1, -1, true, false], [3, 5, 0, 1, true, true], [3, 6, 1, -1, true, false], [5, 1, 0, -1, true, false], [5, 2, 0, -1, true, false], [5, 3, 0, -1, true, false], [5, 4, 2, 1, true, false], [5, 6, 2, 1, true, true], [6, 1, 2, -1, true, false], [6, 2, 1, 1, true, false], [6, 3, 1, 1, true, true], [6, 4, 2, -1, true, false], [6, 5, 2, -1, true, false]], "pair_survivors": {"3": [3, 7], "5": [5, 7], "6": [6, 7]}}
+all 12 active branches: A_i / D_i <= theta, strictly if theta>0
+full branch: some active current value is strictly negative {'weak': True, 'strict': True, 'witness_monomials': [3, 5, 6], 'minima': {0: '0', 1: '0', 2: '0', 3: '1', 4: '0', 5: '1', 6: '1'}}
+Gamma0: exact period three accepted
+eta2=1/5 check: same profile rejected at exact gain 1/10

@@ -1,0 +1,234 @@
+==============================================================================
+Instance (i), example box: L in [19/10,21/10], m, v in [9/10,11/10], u in [1/5,3/10], w in [-1/10,1/10], T in [-11/10,-9/10]
+------------------------------------------------------------------------------
+Hypothesis 1 (signs): smallest values over the set
+  min L = 19/10, min m = 9/10, min u = 1/5, min v = 9/10, min c = 4/5
+  min of v_k - u_j and of -T_k - u_j over all j, k = 3/5
+  hypothesis 1 holds
+Hypothesis 2 (security, q = 1/2): smallest guaranteed value = -3/5
+  B needed = 3/5; B used = 3/5
+  hypothesis 2 holds
+Hypothesis 3 (odds):
+  G = min b = 14/5, sigma = min (b - a) = 7/5, min c = 4/5, E = 0
+  z = B/sigma = 3/7; G z - B = 3/5; sigma z + E z^2 - B = 0
+  x = z/(1+z) = 3/10, y = B/(B+G) = 3/17
+  hypothesis 3 holds
+Hypothesis 4 (totals): K = 4/5, P = -1, R = -33/10, xi = 1/10
+  vertices of the full box [0,x]^3: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 0, 3/10)  Phi = 21/100  conditional total = 4/5
+    (0, 3/10, 0)  Phi = 21/100  conditional total = 4/5
+    (0, 3/10, 3/10)  Phi = 39/200  conditional total = 41/85
+    (3/10, 0, 0)  Phi = 21/100  conditional total = 4/5
+    (3/10, 0, 3/10)  Phi = 39/200  conditional total = 41/85
+    (3/10, 3/10, 0)  Phi = 39/200  conditional total = 41/85
+    (3/10, 3/10, 3/10)  Phi = 9/1000  conditional total = 83/730
+  minimum conditional total over the nonzero vertices of the full box [0,x]^3 = 83/730
+  vertices of the pair box [0,y] x [0,1] x {0}: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 1, 0)  Phi = 7/10  conditional total = 4/5
+    (3/17, 0, 0)  Phi = 21/170  conditional total = 4/5
+    (3/17, 1, 0)  Phi = 13/34  conditional total = 41/85
+  minimum conditional total over the nonzero vertices of the pair box [0,y] x [0,1] x {0} = 41/85
+  conditional total at the all-upper vertex (x, x, x) = 83/730
+  hypothesis 4 holds
+Never rewards: the box leaves d free; the theorem gives nonexistence
+  of an exact equilibrium exactly when some d_i < 0.
+(108 corners enumerated for the entries of hypotheses 1 and 3)
+Comparison with the values in the paper:
+  B                        computed 3/5                        paper 3/5                        agrees
+  G                        computed 14/5                       paper 14/5                       agrees
+  sigma                    computed 7/5                        paper 7/5                        agrees
+  x                        computed 3/10                       paper 3/10                       agrees
+  y                        computed 3/17                       paper 3/17                       agrees
+  K                        computed 4/5                        paper 4/5                        agrees
+  P                        computed -1                         paper -1                         agrees
+  R                        computed -33/10                     paper -33/10                     agrees
+  all-upper vertex value   computed 83/730                     paper 83/730                     agrees
+RESULT Instance (i), example box: all four hypotheses hold
+==============================================================================
+Instance (i), balanced box: half-width theta = 57/500 around the benchmark
+------------------------------------------------------------------------------
+Hypothesis 1 (signs): smallest values over the set
+  min L = 943/500, min m = 443/500, min u = 17/125, min v = 443/500, min c = 193/250
+  min of v_k - u_j and of -T_k - u_j over all j, k = 261/500
+  hypothesis 1 holds
+Hypothesis 2 (security, q = 1/2): smallest guaranteed value = -307/500
+  B needed = 307/500; B used = 307/500
+  hypothesis 2 holds
+Hypothesis 3 (odds):
+  G = min b = 693/250, sigma = min (b - a) = 647/500, min c = 193/250, E = 0
+  z = B/sigma = 307/647; G z - B = 226873/323500; sigma z + E z^2 - B = 0
+  x = z/(1+z) = 307/954, y = B/(B+G) = 307/1693
+  hypothesis 3 holds
+Hypothesis 4 (totals): K = 193/250, P = -273/250, R = -1671/500, xi = 1/1000
+  vertices of the full box [0,x]^3: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 0, 307/954)  Phi = 78899/318000  conditional total = 193/250
+    (0, 307/954, 0)  Phi = 78899/318000  conditional total = 193/250
+    (0, 307/954, 307/954)  Phi = 203271761/910116000  conditional total = 165931/400250
+    (307/954, 0, 0)  Phi = 78899/318000  conditional total = 193/250
+    (307/954, 0, 307/954)  Phi = 203271761/910116000  conditional total = 165931/400250
+    (307/954, 307/954, 0)  Phi = 203271761/910116000  conditional total = 165931/400250
+    (307/954, 307/954, 307/954)  Phi = 572161733/868250664000  conditional total = 1904841/972981500
+  minimum conditional total over the nonzero vertices of the full box [0,x]^3 = 1904841/972981500
+  vertices of the pair box [0,y] x [0,1] x {0}: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 1, 0)  Phi = 771/1000  conditional total = 193/250
+    (307/1693, 0, 0)  Phi = 236697/1693000  conditional total = 193/250
+    (307/1693, 1, 0)  Phi = 146611/338600  conditional total = 183687/423250
+  minimum conditional total over the nonzero vertices of the pair box [0,y] x [0,1] x {0} = 183687/423250
+  conditional total at the all-upper vertex (x, x, x) = 1904841/972981500
+  hypothesis 4 holds
+Never rewards: the box leaves d free; the theorem gives nonexistence
+  of an exact equilibrium exactly when some d_i < 0.
+(108 corners enumerated for the entries of hypotheses 1 and 3)
+Comparison with the values in the paper:
+  B                        computed 307/500                    paper 307/500                    agrees
+  x                        computed 307/954                    paper 307/954                    agrees
+  y                        computed 307/1693                   paper 307/1693                   agrees
+  full minimum             computed 1904841/972981500          paper 1904841/972981500          agrees
+  pair minimum             computed 183687/423250              paper 183687/423250              agrees
+RESULT Instance (i), balanced box: all four hypotheses hold
+==============================================================================
+Instance (ii), raw ball: radius rho = 139/2000 around the benchmark
+------------------------------------------------------------------------------
+Hypothesis 1 (signs): smallest values over the set
+  min L = 1861/1000, min m = 861/1000, min u = 111/1000, min v = 861/1000, min c = 861/1000
+  min of v_k - u_j and of -T_k - u_j over all j, k = 59/125
+  hypothesis 1 holds
+Hypothesis 2 (security, q = 1/2): smallest guaranteed value = -639/1000
+  B needed = 639/1000; B used = 639/1000
+  hypothesis 2 holds
+Hypothesis 3 (odds):
+  G = min b = 2861/1000, sigma = min (b - a) = 184/125, min c = 861/1000, E = 0
+  z = B/sigma = 639/1472; G z - B = 887571/1472000; sigma z + E z^2 - B = 0
+  x = z/(1+z) = 639/2111, y = B/(B+G) = 639/3500
+  hypothesis 3 holds
+Hypothesis 4 (totals): K = 361/500, P = -1167/1000, R = -3417/1000, xi = 1/2000
+  vertices of the full box [0,x]^3: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 0, 639/2111)  Phi = 922077/4222000  conditional total = 361/500
+    (0, 639/2111, 0)  Phi = 922077/4222000  conditional total = 361/500
+    (0, 639/2111, 639/2111)  Phi = 1761165153/8912642000  conditional total = 275971/716600
+    (639/2111, 0, 0)  Phi = 922077/4222000  conditional total = 361/500
+    (639/2111, 0, 639/2111)  Phi = 1761165153/8912642000  conditional total = 275971/716600
+    (639/2111, 639/2111, 0)  Phi = 1761165153/8912642000  conditional total = 275971/716600
+    (639/2111, 639/2111, 639/2111)  Phi = 111736179/18814587262000  conditional total = 1650893/3243499000
+  minimum conditional total over the nonzero vertices of the full box [0,x]^3 = 1650893/3243499000
+  vertices of the pair box [0,y] x [0,1] x {0}: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 1, 0)  Phi = 1443/2000  conditional total = 361/500
+    (639/3500, 0, 0)  Phi = 922077/7000000  conditional total = 361/500
+    (639/3500, 1, 0)  Phi = 1318179/3500000  conditional total = 1319929/3500000
+  minimum conditional total over the nonzero vertices of the pair box [0,y] x [0,1] x {0} = 1319929/3500000
+  conditional total at the all-upper vertex (x, x, x) = 1650893/3243499000
+  hypothesis 4 holds
+Never rewards: largest normalised never reward over the set = -861/1000 (all negative)
+(132 corners enumerated for the entries of hypotheses 1 and 3)
+Comparison with the values in the paper:
+  B                        computed 639/1000                   paper 639/1000                   agrees
+  G                        computed 2861/1000                  paper 2861/1000                  agrees
+  sigma                    computed 184/125                    paper 184/125                    agrees
+  x                        computed 639/2111                   paper 639/2111                   agrees
+  y                        computed 639/3500                   paper 639/3500                   agrees
+  K                        computed 361/500                    paper 361/500                    agrees
+  P                        computed -1167/1000                 paper -1167/1000                 agrees
+  R                        computed -3417/1000                 paper -3417/1000                 agrees
+  full minimum             computed 1650893/3243499000         paper 1650893/3243499000         agrees
+  pair minimum             computed 1319929/3500000            paper 1319929/3500000            agrees
+RESULT Instance (ii), raw ball: all four hypotheses hold
+==============================================================================
+Instance (iii), raw ball: radius rho = 9/100 around the benchmark
+------------------------------------------------------------------------------
+Hypothesis 1 (signs): smallest values over the set
+  min L = 91/50, min m = 41/50, min u = 7/100, min v = 41/50, min c = 41/50
+  min of v_k - u_j and of -T_k - u_j over all j, k = 39/100
+  hypothesis 1 holds
+Hypothesis 2 (security, q = 4/9): smallest guaranteed value = -281/450
+  B needed = 281/450; B used = 281/450
+  hypothesis 2 holds
+Hypothesis 3 (odds):
+  G = min b = 141/50, sigma = min (b - a) = 139/100, min c = 41/50, E = 41/50
+  z given = 7379/20000; G z - B = 3743951/9000000; sigma z + E z^2 - B = 3207529/180000000000
+  x = z/(1+z) = 7379/27379, y = B/(B+G) = 281/1550
+  hypothesis 3 holds
+Hypothesis 4 (totals): K = 16/25, P = -129/100, R = -177/50, xi = 1/500
+  vertices of the full box [0,x]^3: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 0, 7379/27379)  Phi = 213991/1244500  conditional total = 16/25
+    (0, 7379/27379, 0)  Phi = 213991/1244500  conditional total = 16/25
+    (0, 7379/27379, 7379/27379)  Phi = 29490785957/187402410250  conditional total = 1608109/4737900
+    (7379/27379, 0, 0)  Phi = 213991/1244500  conditional total = 16/25
+    (7379/27379, 0, 7379/27379)  Phi = 29490785957/187402410250  conditional total = 1608109/4737900
+    (7379/27379, 7379/27379, 0)  Phi = 29490785957/187402410250  conditional total = 1608109/4737900
+    (7379/27379, 7379/27379, 7379/27379)  Phi = 2653826277031/10261781180469500  conditional total = 205683543/84859482050
+  minimum conditional total over the nonzero vertices of the full box [0,x]^3 = 205683543/84859482050
+  vertices of the pair box [0,y] x [0,1] x {0}: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 1, 0)  Phi = 319/500  conditional total = 16/25
+    (281/1550, 0, 0)  Phi = 89639/775000  conditional total = 16/25
+    (281/1550, 1, 0)  Phi = 44657/155000  conditional total = 44967/155000
+  minimum conditional total over the nonzero vertices of the pair box [0,y] x [0,1] x {0} = 44967/155000
+  conditional total at the all-upper vertex (x, x, x) = 205683543/84859482050
+  hypothesis 4 holds
+Never rewards: largest normalised never reward over the set = -41/50 (all negative)
+(132 corners enumerated for the entries of hypotheses 1 and 3)
+Comparison with the values in the paper:
+  B                        computed 281/450                    paper 281/450                    agrees
+  B needed                 computed 281/450                    paper 281/450                    agrees
+  G                        computed 141/50                     paper 141/50                     agrees
+  sigma                    computed 139/100                    paper 139/100                    agrees
+  min c                    computed 41/50                      paper 41/50                      agrees
+  z                        computed 7379/20000                 paper 7379/20000                 agrees
+  G z - B                  computed 3743951/9000000            paper 3743951/9000000            agrees
+  sigma z + E z^2 - B      computed 3207529/180000000000       paper 3207529/180000000000       agrees
+  x                        computed 7379/27379                 paper 7379/27379                 agrees
+  y                        computed 281/1550                   paper 281/1550                   agrees
+  full minimum             computed 205683543/84859482050      paper 205683543/84859482050      agrees
+  pair minimum             computed 44967/155000               paper 44967/155000               agrees
+RESULT Instance (iii), raw ball: all four hypotheses hold
+==============================================================================
+Boundary game: the benchmark with pair-leader bonus u = 0 (one table)
+------------------------------------------------------------------------------
+Hypothesis 1 (signs): smallest values over the set
+  min L = 2, min m = 1, min u = 0, min v = 1, min c = 1
+  min of v_k - u_j and of -T_k - u_j over all j, k = 1
+  hypothesis 1 FAILS: not strictly positive: u
+Hypothesis 2 (security, q = 1/2): smallest guaranteed value = -1/2
+  B needed = 1/2; B used = 1/2
+  hypothesis 2 holds
+Hypothesis 3 (odds):
+  G = min b = 3, sigma = min (b - a) = 2, min c = 1, E = 0
+  z = B/sigma = 1/4; G z - B = 1/4; sigma z + E z^2 - B = 0
+  x = z/(1+z) = 1/5, y = B/(B+G) = 1/7
+  hypothesis 3 holds
+Hypothesis 4 (totals): K = 1, P = -1, R = -3, xi = 1/10
+  vertices of the full box [0,x]^3: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 0, 1/5)  Phi = 9/50  conditional total = 1
+    (0, 1/5, 0)  Phi = 9/50  conditional total = 1
+    (0, 1/5, 1/5)  Phi = 61/250  conditional total = 7/9
+    (1/5, 0, 0)  Phi = 9/50  conditional total = 1
+    (1/5, 0, 1/5)  Phi = 61/250  conditional total = 7/9
+    (1/5, 1/5, 0)  Phi = 61/250  conditional total = 7/9
+    (1/5, 1/5, 1/5)  Phi = 269/1250  conditional total = 33/61
+  minimum conditional total over the nonzero vertices of the full box [0,x]^3 = 33/61
+  vertices of the pair box [0,y] x [0,1] x {0}: p, Phi(p), conditional total reward
+    (0, 0, 0)  Phi = 0  conditional total = -
+    (0, 1, 0)  Phi = 9/10  conditional total = 1
+    (1/7, 0, 0)  Phi = 9/70  conditional total = 1
+    (1/7, 1, 0)  Phi = 43/70  conditional total = 5/7
+  minimum conditional total over the nonzero vertices of the pair box [0,y] x [0,1] x {0} = 5/7
+  conditional total at the all-upper vertex (x, x, x) = 33/61
+  hypothesis 4 holds
+Never rewards: largest normalised never reward over the set = -1 (all negative)
+(108 corners enumerated for the entries of hypotheses 1 and 3)
+RESULT Boundary game: hypothesis 1 fails
+==============================================================================
+SUMMARY
+  (i) example box                hypotheses 1-4 hold; printed constants agree with the paper
+  (i) balanced box theta = 57/500 hypotheses 1-4 hold; printed constants agree with the paper
+  (ii) raw ball 139/2000         hypotheses 1-4 hold; printed constants agree with the paper
+  (iii) raw ball 9/100           hypotheses 1-4 hold; printed constants agree with the paper
+  boundary game u = 0            hypothesis 1 fails (u_i > 0 is violated)
