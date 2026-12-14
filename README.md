@@ -1,6 +1,6 @@
 # A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games
 
-Tohid Atashbar. Version v1.2, 10 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.3, 14 December 2026. Not yet peer reviewed.
 
 Series. This paper is Part 1 of a series on undiscounted quitting games. Part 2:
 [Logarithmic-Period Approximation in Tournament Quitting Games](https://github.com/tatashbar/tournament-quitting-games-logarithmic-period),
@@ -35,6 +35,10 @@ statement, proof, number or program was changed.
 Changes from version 1.1. A footnote on the title names the series of which this paper is a part and the other
 parts. No statement, proof, number or program was changed.
 
+Changes from version 1.2. The passages on the existence of approximate equilibria with four or more players,
+in Sections 2 and 8 of the paper, now mention a theorem of Schiffner (2026), which gives approximate equilibria
+in every quitting game. The reference list has three new entries. No theorem, proof, number or program was changed.
+
 ## What this is
 
 A paper (`paper/quitting_certificate.pdf`, with its LaTeX source) and the programs that reproduce the exact
@@ -64,8 +68,8 @@ periodic profile against arbitrary unilateral deviations.
 Limits. The conditions are sufficient only: a table that fails them is not classified. The results concern
 exact equilibria in independent strategies, without correlation and without public signals. The radii are not
 sharp. Nothing is claimed about a positive lower bound on regret: the three-player benchmark has approximate
-equilibria of every precision (Solan 1999, 2001), and for the classes with four or more players the paper makes
-no statement about approximate equilibria. The tournament test needs that every player is beaten by somebody,
+equilibria of every precision (Solan 1999, 2001), and for the classes with four or more players the paper proves
+nothing about approximate equilibria; their existence follows from a later theorem of Schiffner (2026). The tournament test needs that every player is beaten by somebody,
 and for three players it does not cover the benchmark. The regret recursion evaluates a profile that is given;
 it does not search for one. All statements are proved in the text; the finite arithmetic inside the corollaries
 is exact and can be checked by hand; its results are stated in the paper and all vertex values are in the saved
